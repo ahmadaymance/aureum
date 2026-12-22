@@ -103,7 +103,7 @@ export default function SalonDirectory({ onOpenConcierge }) {
         </div>
 
         {/* Salon Detail Card */}
-        <div
+        <div className="advisory-panel"
           style={{
             background: "rgba(18,18,32,0.7)",
             border: "1px solid var(--gold)",
@@ -184,4 +184,3 @@ export default function SalonDirectory({ onOpenConcierge }) {
     </section>
   );
 }
-

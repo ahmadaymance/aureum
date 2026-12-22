@@ -80,15 +80,15 @@ export default function App() {
       {/* Philosophy */}
       <Philosophy />
 
-      {/* Three Pillars Services */}
-      <Services onOpenConcierge={() => setIsConciergeOpen(true)} />
-
       {/* Collection Catalog with Comparative Analysis */}
       <Collection
         onSelectArtwork={(art) => setSelectedArtwork(art)}
         onOpenPVR={() => setIsPVROpen(true)}
         onCompareArtworks={(a, b) => setComparingPair([a, b])}
       />
+
+      {/* Three Pillars Services */}
+      <Services onOpenConcierge={() => setIsConciergeOpen(true)} />
 
       {/* Generational Capital Allocation & Portfolio Calculator */}
       <PortfolioCalculator

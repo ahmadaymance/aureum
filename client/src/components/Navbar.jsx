@@ -15,8 +15,8 @@ export default function Navbar({ onOpenConcierge, onOpenVault, onOpenPVR }) {
 
   const navLinks = [
     { name: "Philosophy", href: "#philosophy" },
-    { name: "Services", href: "#services" },
     { name: "Collection", href: "#collection" },
+    { name: "Services", href: "#services" },
     { name: "Allocation", href: "#calculator" },
     { name: "Salons", href: "#salons" },
     { name: "Viewing Room", onClick: onOpenPVR },
@@ -29,9 +29,7 @@ export default function Navbar({ onOpenConcierge, onOpenVault, onOpenPVR }) {
         <div className="nav-inner" style={{ maxWidth: "1440px", margin: "0 auto", padding: "0 2rem" }}>
           <a href="#hero" className="nav-logo" id="nav-logo" style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
             <span>AUREUM</span>
-            <span style={{ fontSize: "0.6rem", letterSpacing: "0.2em", color: "var(--gold)", border: "1px solid rgba(212,175,55,0.4)", padding: "1px 5px" }}>
-              ADVISORY
-            </span>
+
           </a>
 
           <div className="nav-links" id="nav-links">
@@ -97,7 +95,7 @@ export default function Navbar({ onOpenConcierge, onOpenVault, onOpenPVR }) {
             id="nav-toggle"
             aria-label="Toggle navigation menu"
             onClick={() => setMobileOpen(!mobileOpen)}
-            style={{ display: "none" }}
+            aria-expanded={mobileOpen} aria-controls="nav-overlay"
           >
             {mobileOpen ? <X size={24} color="#D4AF37" /> : <Menu size={24} color="#D4AF37" />}
           </button>

@@ -3,6 +3,18 @@ import { MessageSquare, X, Send, Sparkles, Shield, User, Bot } from "lucide-reac
 
 export default function CuratorChat({ onOpenConcierge, onOpenPVR, onSelectArtworkId }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [showLauncher, setShowLauncher] = useState(false);
+
+  useEffect(() => {
+    const rail = document.querySelector(".exhibition-rail");
+    if (!rail) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setShowLauncher(entry.boundingClientRect.bottom <= 0);
+    });
+    observer.observe(rail);
+    return () => observer.disconnect();
+  }, []);
+
   const [messages, setMessages] = useState([
     {
       sender: "curator",
@@ -63,7 +75,7 @@ export default function CuratorChat({ onOpenConcierge, onOpenPVR, onSelectArtwor
     <>
       {/* Floating Trigger Button */}
       <div style={{ position: "fixed", bottom: "2rem", left: "2rem", zIndex: 900 }}>
-        {!isOpen ? (
+        {!isOpen && showLauncher ? (
           <button
             onClick={() => setIsOpen(true)}
             style={{
@@ -97,8 +109,8 @@ export default function CuratorChat({ onOpenConcierge, onOpenPVR, onSelectArtwor
             position: "fixed",
             bottom: "2rem",
             left: "2rem",
-            width: "380px",
-            height: "520px",
+            width: "min(380px, calc(100vw - 4rem))",
+            height: "min(520px, calc(100dvh - 4rem))",
             background: "#0c0c18",
             border: "1px solid var(--gold)",
             boxShadow: "0 25px 60px rgba(0,0,0,0.9), 0 0 30px rgba(212,175,55,0.2)",
@@ -246,4 +258,3 @@ export default function CuratorChat({ onOpenConcierge, onOpenPVR, onSelectArtwor
     </>
   );
 }
-

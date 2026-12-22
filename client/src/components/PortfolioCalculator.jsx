@@ -45,7 +45,7 @@ export default function PortfolioCalculator({ onOpenConcierge, onShowToast }) {
           </p>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3rem", marginTop: "3rem", background: "rgba(18,18,32,0.6)", border: "1px solid var(--gold)", padding: "2.5rem", boxShadow: "0 25px 60px rgba(0,0,0,0.8)" }}>
+        <div className="advisory-panel" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3rem", marginTop: "3rem", background: "rgba(18,18,32,0.6)", border: "1px solid var(--gold)", padding: "2.5rem", boxShadow: "0 25px 60px rgba(0,0,0,0.8)" }}>
           {/* Controls Column */}
           <div style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
             <div>
@@ -219,4 +219,3 @@ export default function PortfolioCalculator({ onOpenConcierge, onShowToast }) {
     </section>
   );
 }
-
