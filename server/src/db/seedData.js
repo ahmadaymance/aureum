@@ -95,7 +95,7 @@ export const initialArtworks = [
     valuation: "$3,200,000",
     status: "Available Privately",
     statusType: "available",
-    image: "/images/art-aurelius.jpg",
+    image: "/images/art-solstice.jpg",
     provenanceSnippet: "Barone Archive, Pietrasanta · Exhibited Biennale Arte di Venezia.",
     provenance: [
       { year: "2022", event: "Fonderia Artistica Mariani, Pietrasanta", notes: "Cast 1 of an edition of 3 (+ 1 AP)" },
@@ -123,7 +123,7 @@ export const initialArtworks = [
     valuation: "$4,800,000 — $5,500,000",
     status: "Acquired for Patron",
     statusType: "acquired",
-    image: "/images/art-convergence.jpg",
+    image: "/images/art-elysian.jpg",
     provenanceSnippet: "Estate of the Artist · Stedelijk Museum Retrospective 1984 · Aureum Advisory 2024.",
     provenance: [
       { year: "1968", event: "Studio van den Berg, Amsterdam", notes: "Signed and titled lower right" },
@@ -156,7 +156,7 @@ export const privateViewingRoomArtworks = [
     valuation: "$12,500,000 — $14,000,000",
     status: "Confidential Private Offering",
     statusType: "confidential",
-    image: "/images/art-convergence.jpg",
+    image: "/images/art-or-pur.jpg",
     provenanceSnippet: "Galerie Maeght, Paris 1958 → Private Swiss Family Trust → Unseen for 40 years.",
     provenance: [
       { year: "1957", event: "Atelier Moreau, Montparnasse", notes: "Key piece of the 'Alchimie Moderne' series" },
@@ -186,7 +186,7 @@ export const privateViewingRoomArtworks = [
     valuation: "$18,500,000",
     status: "Private Treaty Sale",
     statusType: "confidential",
-    image: "/images/art-nocturne.jpg",
+    image: "/images/art-dawn.jpg",
     provenanceSnippet: "Estate of the Artist → Prominent Manhattan Collection → Aureum Private Syndicate.",
     provenance: [
       { year: "1964", event: "Sterling-Hayes Studio, Springs, East Hampton", notes: "Created as culminating triptych" },

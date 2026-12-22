@@ -96,6 +96,7 @@ export default function App() {
 
   // Handler for inquiring directly from Artwork Dossier
   const handleInquireFromArtwork = (art) => {
+    setIsPVROpen(false);
     setSelectedArtwork(null);
     setComparingPair(null);
     setInquiryArtwork(art);
@@ -185,12 +186,12 @@ export default function App() {
       )}
 
       {/* Gated Private Viewing Room */}
-      <PrivateViewingRoom
+      {isPVROpen && <PrivateViewingRoom
         isOpen={isPVROpen}
         onClose={() => setIsPVROpen(false)}
         onSelectArtwork={(art) => setSelectedArtwork(art)}
         onInquire={handleInquireFromArtwork}
-      />
+      />}
 
       {/* Multi-Step Concierge Application */}
       <ConciergeModal
@@ -200,11 +201,9 @@ export default function App() {
       />
 
       {/* Authenticated VIP Patron Vault */}
-      <PatronVaultModal
-        isOpen={isVaultOpen}
+      {isVaultOpen && <PatronVaultModal
         onClose={() => setIsVaultOpen(false)}
-        onShowToast={showToast}
-      />
+      />}
 
       {/* Floating Confidential Advisory Concierge Desk */}
       <CuratorChat

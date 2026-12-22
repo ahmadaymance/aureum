@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import App from "./App.jsx";
 import "./index.css";
 import "./exhibition.css";
+import "./rooms.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
