@@ -28,6 +28,8 @@ export default function Numbers() {
 
     const targets = { collections: 200, billions: 2.8, countries: 47, years: 15 };
 
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setCounts(targets);
+
     const frame = (time) => {
       const elapsed = time - start;
       const progress = Math.min(elapsed / duration, 1);

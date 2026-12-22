@@ -70,25 +70,13 @@ export default function SalonDirectory({ onOpenConcierge }) {
   const current = salons[activeCity];
 
   return (
-    <section id="salons" className="section" style={{ padding: "7rem 0", background: "var(--obsidian)", borderTop: "1px solid rgba(212,175,55,0.2)" }}>
-      <div className="container">
-        {/* Section Header */}
-        <div className="section-header" data-reveal>
-          <span className="label-upper">Global Presence</span>
-          <h2 className="heading-section">Private Salons &amp; Archival Vaults</h2>
-          <svg className="section-divider" viewBox="0 0 200 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <line x1="0" y1="10" x2="85" y2="10" stroke="#D4AF37" strokeWidth="0.5" opacity="0.5"/>
-            <rect x="93" y="3" width="14" height="14" transform="rotate(45 100 10)" stroke="#D4AF37" strokeWidth="0.75" fill="none"/>
-            <line x1="115" y1="10" x2="200" y2="10" stroke="#D4AF37" strokeWidth="0.5" opacity="0.5"/>
-          </svg>
-          <p style={{ maxWidth: "620px", margin: "1rem auto 0", fontFamily: "var(--font-body)", color: "var(--champagne)", fontSize: "1.1rem" }}>
-            Aureum maintains permanent confidential viewing suites and bonded climate-controlled vaults
-            across the world's primary art epicenters.
-          </p>
-        </div>
-
-        {/* City Switcher Tabs */}
-        <div style={{ display: "flex", justifyContent: "center", gap: "0.5rem", flexWrap: "wrap", marginTop: "2.5rem", marginBottom: "2.5rem" }}>
+    <section id="salons">
+      <div className="salon-head" data-reveal>
+        <p className="folio">04 / Locations</p>
+        <h2>Private <em>salons</em></h2>
+      </div>
+      <div className="salon-body">
+        <div className="cities">
           {Object.entries(salons).map(([key, item]) => (
             <button
               key={key}
@@ -103,20 +91,10 @@ export default function SalonDirectory({ onOpenConcierge }) {
         </div>
 
         {/* Salon Detail Card */}
-        <div className="advisory-panel"
-          style={{
-            background: "rgba(18,18,32,0.7)",
-            border: "1px solid var(--gold)",
-            padding: "3rem",
-            display: "grid",
-            gridTemplateColumns: "1.2fr 1fr",
-            gap: "3rem",
-            boxShadow: "0 25px 60px rgba(0,0,0,0.85)"
-          }}
-        >
+        <div key={activeCity} className="salon-entry">
           {/* Left Details */}
           <div>
-            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "var(--gold)", marginBottom: "0.5rem" }}>
+            <div>
               <ShieldCheck size={16} />
               <span style={{ fontFamily: "var(--font-ui)", fontSize: "0.75rem", letterSpacing: "0.2em", textTransform: "uppercase" }}>
                 {current.vaultType}
@@ -124,7 +102,7 @@ export default function SalonDirectory({ onOpenConcierge }) {
             </div>
 
             <h3 style={{ fontFamily: "var(--font-display)", fontSize: "2.4rem", color: "var(--ivory)", margin: "0.2rem 0" }}>
-              {current.city} Private Salon
+              {current.city}
             </h3>
             <p style={{ fontFamily: "var(--font-ui)", color: "var(--gold-light)", fontSize: "0.95rem", marginBottom: "1.25rem" }}>
               {current.address} · {current.country}
@@ -153,7 +131,7 @@ export default function SalonDirectory({ onOpenConcierge }) {
           </div>
 
           {/* Right Highlights & Booking CTA */}
-          <div style={{ background: "rgba(10,10,18,0.85)", border: "1px solid rgba(212,175,55,0.25)", padding: "2rem", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+          <div className="amenities">
             <div>
               <h4 style={{ fontFamily: "var(--font-ui)", fontSize: "0.8rem", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--gold)", marginBottom: "1rem" }}>
                 Salon Capabilities &amp; Amenities:

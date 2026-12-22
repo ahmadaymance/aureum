@@ -52,19 +52,19 @@ export default function Footer({ onOpenConcierge, onShowToast }) {
         </div>
 
         <div className="footer-content">
-          <p className="footer-logo">AUREUM</p>
+          <a className="footer-logo" href="#hero">AUREUM</a>
           <p className="footer-tagline">Private Art Advisory &amp; Collection Curation</p>
           <div className="footer-rule" aria-hidden="true"></div>
           <div className="footer-locations">
-            <a href="#hero">Geneva</a>
+            <a href="#salons">Geneva</a>
             <span className="footer-dot" aria-hidden="true">·</span>
-            <a href="#hero">London</a>
+            <a href="#salons">London</a>
             <span className="footer-dot" aria-hidden="true">·</span>
-            <a href="#hero">New York</a>
+            <a href="#salons">New York</a>
             <span className="footer-dot" aria-hidden="true">·</span>
-            <a href="#hero">Hong Kong</a>
+            <a href="#salons">Hong Kong</a>
             <span className="footer-dot" aria-hidden="true">·</span>
-            <a href="#hero">Zurich</a>
+            <a href="#salons">Zurich</a>
           </div>
           <p className="footer-copyright">
             &copy; {new Date().getFullYear()} Aureum Advisory SA. All rights reserved. Registered Geneva FreePort Partner.

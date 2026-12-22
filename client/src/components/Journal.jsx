@@ -17,70 +17,17 @@ export default function Journal({ onOpenConcierge }) {
   }, []);
 
   return (
-    <section id="journal" className="section" style={{ padding: "8rem 0", background: "linear-gradient(180deg, var(--obsidian) 0%, #0d0d1a 100%)" }}>
-      <div className="container">
-        {/* Section Header */}
-        <div className="section-header" data-reveal>
-          <span className="label-upper">Curatorial Intelligence</span>
-          <h2 className="heading-section">The Aureum Monographs</h2>
-          <svg className="section-divider" viewBox="0 0 200 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <line x1="0" y1="10" x2="85" y2="10" stroke="#D4AF37" strokeWidth="0.5" opacity="0.5"/>
-            <rect x="93" y="3" width="14" height="14" transform="rotate(45 100 10)" stroke="#D4AF37" strokeWidth="0.75" fill="none"/>
-            <line x1="115" y1="10" x2="200" y2="10" stroke="#D4AF37" strokeWidth="0.5" opacity="0.5"/>
-          </svg>
-          <p style={{ maxWidth: "600px", margin: "1rem auto 0", fontFamily: "var(--font-body)", color: "var(--champagne)", fontSize: "1.1rem" }}>
-            Scholarly analyses on blue-chip capital resilience, historical provenance forensics,
-            and the placement of masterworks in private architecture.
-          </p>
-        </div>
-
-        {/* Journal Cards Grid */}
-        <div className="journal-grid">
-          {articles.map((art) => (
-            <div key={art.id} className="journal-card">
-              <div>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.5rem" }}>
-                  <span className="journal-cat">{art.category}</span>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: "0.25rem", color: "var(--platinum)", fontSize: "0.75rem", fontFamily: "var(--font-ui)" }}>
-                    <Clock size={12} /> {art.readTime}
-                  </span>
-                </div>
-                <h3 className="journal-title">{art.title}</h3>
-                <p style={{ fontFamily: "var(--font-ui)", fontSize: "0.8rem", color: "var(--gold-light)", marginBottom: "0.75rem" }}>
-                  {art.subtitle}
-                </p>
-                <p className="journal-excerpt">{art.excerpt}</p>
-              </div>
-
-              <div>
-                <div className="journal-meta" style={{ marginBottom: "1rem" }}>
-                  <span>{art.author}</span>
-                  <span>{art.date}</span>
-                </div>
-                <button
-                  onClick={() => setSelectedArticle(art)}
-                  style={{
-                    background: "transparent",
-                    border: "1px solid rgba(212,175,55,0.3)",
-                    color: "var(--gold)",
-                    padding: "0.5rem 1rem",
-                    width: "100%",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: "0.4rem",
-                    fontSize: "0.8rem",
-                    fontFamily: "var(--font-ui)",
-                    cursor: "pointer",
-                    transition: "all 0.2s"
-                  }}
-                >
-                  <BookOpen size={14} /> Read Monograph <ArrowRight size={13} />
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
+    <section id="journal">
+      <header className="chapter" data-reveal><p className="folio">05 / Journal</p><h2>Field <em>notes</em></h2></header>
+      <div className="essays">
+        {articles.map((art,i) => (
+          <article key={art.id} data-reveal>
+            <span>{art.category} · {art.readTime}</span>
+            <h3><button onClick={() => setSelectedArticle(art)}>{art.title} <ArrowRight/></button></h3>
+            <p>{art.excerpt}</p>
+            <small>{art.author} · {art.date}</small>
+          </article>
+        ))}
       </div>
 
       {/* Monograph Full Reading Drawer Modal */}

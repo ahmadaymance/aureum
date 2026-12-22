@@ -9,7 +9,7 @@ export default function Collection({ onSelectArtwork, onOpenPVR, onCompareArtwor
   const [compareList, setCompareList] = useState([]);
 
   const categories = [
-    { id: "all", label: "All Acquisitions" },
+    { id: "all", label: "All works" },
     { id: "contemporary", label: "Contemporary Geometric" },
     { id: "blue-chip", label: "Modern Blue-Chip" },
     { id: "sculptural", label: "Sculptural Works" },
@@ -65,21 +65,7 @@ export default function Collection({ onSelectArtwork, onOpenPVR, onCompareArtwor
     <section id="collection" className="collection">
       <div className="container container--wide">
         {/* Section Header */}
-        <div className="section-header" data-reveal>
-          <span className="label-upper">Selected Works</span>
-          <h2 className="heading-section">Curated Acquisitions</h2>
-          <svg className="section-divider" viewBox="0 0 200 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <line x1="0" y1="10" x2="85" y2="10" stroke="#D4AF37" strokeWidth="0.5" opacity="0.5"/>
-            <rect x="93" y="3" width="14" height="14" transform="rotate(45 100 10)" stroke="#D4AF37" strokeWidth="0.75" fill="none"/>
-            <line x1="115" y1="10" x2="200" y2="10" stroke="#D4AF37" strokeWidth="0.5" opacity="0.5"/>
-          </svg>
-          <p style={{ maxWidth: "600px", margin: "1rem auto 0", fontFamily: "var(--font-body)", color: "var(--champagne)", fontSize: "1.1rem" }}>
-            Each masterwork in the Aureum archive has undergone comprehensive physical inspection,
-            provenance verification, and independent scholarly appraisal.
-          </p>
-        </div>
-
-        {/* Gallery Controls: Filter Tabs & Search */}
+        <header className="chapter" data-reveal><p className="folio">01 / Collection</p><h2>Selected <em>works</em></h2></header>
         <div className="gallery-controls">
           <div className="gallery-tabs">
             {categories.map((cat) => (
@@ -214,14 +200,14 @@ export default function Collection({ onSelectArtwork, onOpenPVR, onCompareArtwor
                       {isComparing ? "Compared" : "Compare"}
                     </button>
 
-                    <div className="gallery-art">
+                    <div className="gallery-art" data-reveal>
                       <img src={item.image} alt={item.title} loading="lazy" />
                     </div>
 
                     <div className="gallery-overlay">
                       <div className="gallery-info" style={{ width: "100%" }}>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-                          <p className="gallery-title">{item.title}</p>
+                          <button className="gallery-title">{item.title} ↗</button>
                           <span style={{ color: "var(--gold-light)", fontFamily: "var(--font-ui)", fontSize: "0.8rem" }}>
                             {item.year}
                           </span>
@@ -238,7 +224,7 @@ export default function Collection({ onSelectArtwork, onOpenPVR, onCompareArtwor
                           </span>
                           <span style={{ display: "inline-flex", alignItems: "center", gap: "0.3rem", color: "var(--gold)", fontSize: "0.75rem", fontFamily: "var(--font-ui)", letterSpacing: "0.1em", textTransform: "uppercase" }}>
                             <Eye size={13} />
-                            Inspect Dossier
+                            View dossier
                           </span>
                         </div>
                       </div>
@@ -251,26 +237,9 @@ export default function Collection({ onSelectArtwork, onOpenPVR, onCompareArtwor
         </div>
 
         {/* Private Viewing Room Gated Banner */}
-        <div className="pvr-teaser-box">
-          <div style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", color: "var(--gold)", marginBottom: "0.75rem" }}>
-            <Lock size={16} />
-            <span style={{ fontFamily: "var(--font-ui)", fontSize: "0.75rem", letterSpacing: "0.2em", textTransform: "uppercase" }}>
-              Strictly Confidential Access
-            </span>
-          </div>
-          <h3 style={{ fontFamily: "var(--font-display)", fontSize: "2rem", color: "var(--ivory)", marginBottom: "0.5rem" }}>
-            The Private Viewing Room
-          </h3>
-          <p style={{ fontFamily: "var(--font-body)", color: "var(--champagne)", fontSize: "1.1rem", maxWidth: "680px", margin: "0 auto" }}>
-            Select blue-chip masterpieces by international masters are withheld from public exhibition.
-            Accredited patrons and family offices may request entry with their confidential access token.
-          </p>
-          <div style={{ marginTop: "1.5rem" }}>
-            <button onClick={onOpenPVR} className="btn-gold" style={{ padding: "0.75rem 2rem", fontSize: "0.8rem" }}>
-              Enter Private Viewing Room (Passcode)
-            </button>
-          </div>
-        </div>
+        <button className="viewing-door" onClick={onOpenPVR} data-reveal>
+          <Lock size={20}/> Private viewing room <span>Enter with passcode ↗</span>
+        </button>
       </div>
     </section>
   );

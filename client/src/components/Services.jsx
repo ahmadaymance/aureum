@@ -15,16 +15,7 @@ export default function Services({ onOpenConcierge }) {
         "Forensic price benchmarking and compound valuation modeling",
         "Discreet negotiation avoiding public auction fever and markups",
         "Physical inspection, condition assessment, and authentic certification"
-      ],
-      icon: (
-        <svg viewBox="0 0 64 64" fill="none" stroke="#D4AF37" xmlns="http://www.w3.org/2000/svg">
-          <polygon points="32,6 58,24 48,56 16,56 6,24" strokeWidth="1.2"/>
-          <line x1="32" y1="6" x2="16" y2="56" strokeWidth="0.5" opacity="0.4"/>
-          <line x1="32" y1="6" x2="48" y2="56" strokeWidth="0.5" opacity="0.4"/>
-          <line x1="6" y1="24" x2="58" y2="24" strokeWidth="0.5" opacity="0.4"/>
-          <circle cx="32" cy="32" r="8" strokeWidth="0.5" opacity="0.3"/>
-        </svg>
-      )
+      ]
     },
     {
       id: "curation",
@@ -36,15 +27,7 @@ export default function Services({ onOpenConcierge }) {
         "Spatial harmonisation with premier residential & private yacht architecture",
         "Museum loan coordination and monographic publication support",
         "Comprehensive digital archive and condition logging"
-      ],
-      icon: (
-        <svg viewBox="0 0 64 64" fill="none" stroke="#D4AF37" xmlns="http://www.w3.org/2000/svg">
-          <rect x="6" y="12" width="34" height="40" strokeWidth="1.2"/>
-          <rect x="24" y="6" width="34" height="40" strokeWidth="0.8" opacity="0.5"/>
-          <line x1="6" y1="32" x2="40" y2="32" strokeWidth="0.5" opacity="0.3"/>
-          <line x1="23" y1="12" x2="23" y2="52" strokeWidth="0.5" opacity="0.3"/>
-        </svg>
-      )
+      ]
     },
     {
       id: "access",
@@ -56,56 +39,22 @@ export default function Services({ onOpenConcierge }) {
         "Bespoke private dinners with leading contemporary masters and curators",
         "White-glove fair navigation with dedicated senior art advisor accompaniment",
         "Private vault viewings in Geneva, London, and New York FreePorts"
-      ],
-      icon: (
-        <svg viewBox="0 0 64 64" fill="none" stroke="#D4AF37" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="32" cy="32" r="26" strokeWidth="1.2"/>
-          <circle cx="32" cy="32" r="16" strokeWidth="0.5" opacity="0.4"/>
-          <circle cx="32" cy="32" r="4" strokeWidth="0.8" fill="#D4AF37" fillOpacity="0.15"/>
-          <line x1="32" y1="6" x2="32" y2="58" strokeWidth="0.5" opacity="0.35"/>
-          <line x1="6" y1="32" x2="58" y2="32" strokeWidth="0.5" opacity="0.35"/>
-        </svg>
-      )
+      ]
     }
   ];
 
   return (
     <section id="services" className="services">
-      <div className="container">
-        {/* Section Header */}
-        <div className="section-header" data-reveal>
-          <span className="label-upper">Our Expertise</span>
-          <h2 className="heading-section">Three Pillars of Excellence</h2>
-          <svg className="section-divider" viewBox="0 0 200 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <line x1="0" y1="10" x2="85" y2="10" stroke="#D4AF37" strokeWidth="0.5" opacity="0.5"/>
-            <rect x="93" y="3" width="14" height="14" transform="rotate(45 100 10)" stroke="#D4AF37" strokeWidth="0.75" fill="none"/>
-            <line x1="115" y1="10" x2="200" y2="10" stroke="#D4AF37" strokeWidth="0.5" opacity="0.5"/>
-          </svg>
-        </div>
 
-        {/* Services Grid */}
-        <div className="services-grid">
-          {services.map((svc) => (
-            <div
-              key={svc.id}
-              className="service-card"
-              style={{ cursor: "pointer", position: "relative" }}
-              onClick={() => setSelectedService(svc)}
-            >
-              <div className="service-icon" aria-hidden="true">
-                {svc.icon}
-              </div>
-              <h3 className="service-name">{svc.title}</h3>
-              <p style={{ fontFamily: "var(--font-ui)", fontSize: "0.75rem", color: "var(--gold)", letterSpacing: "0.1em", textTransform: "uppercase", marginTop: "-0.5rem", marginBottom: "0.5rem" }}>
-                {svc.subtitle}
-              </p>
-              <div className="service-rule" aria-hidden="true"></div>
-              <p className="service-desc">{svc.desc}</p>
-              <div style={{ marginTop: "1.25rem", display: "flex", alignItems: "center", gap: "0.4rem", color: "var(--gold-light)", fontSize: "0.8rem", fontFamily: "var(--font-ui)" }}>
-                <span>Examine Advisory Scope</span>
-                <ChevronRight size={14} />
-              </div>
-            </div>
+      <div className="practice">
+        <figure data-reveal><img loading="lazy" src="/images/study.png" alt="Examining a gilt frame" /></figure>
+        <div>
+          <p className="folio">02 / Expertise</p>
+          <h2 data-reveal>Our <em>practice</em></h2>
+          {services.map((svc, i) => (
+            <button key={svc.id} data-reveal onClick={() => setSelectedService(svc)}>
+              <small>0{i+1}</small><span>{svc.title}<small>{svc.subtitle}</small></span><ChevronRight/>
+            </button>
           ))}
         </div>
       </div>

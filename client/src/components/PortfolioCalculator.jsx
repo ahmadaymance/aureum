@@ -28,24 +28,14 @@ export default function PortfolioCalculator({ onOpenConcierge, onShowToast }) {
   };
 
   return (
-    <section id="calculator" className="section" style={{ padding: "7rem 0", background: "linear-gradient(180deg, #090910 0%, #0d0d1b 100%)", borderTop: "1px solid rgba(212,175,55,0.2)" }}>
+    <section id="calculator">
       <div className="container">
-        {/* Section Header */}
-        <div className="section-header" data-reveal>
-          <span className="label-upper">Capital Allocation Modeling</span>
-          <h2 className="heading-section">Generational Portfolio Modeling</h2>
-          <svg className="section-divider" viewBox="0 0 200 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <line x1="0" y1="10" x2="85" y2="10" stroke="#D4AF37" strokeWidth="0.5" opacity="0.5"/>
-            <rect x="93" y="3" width="14" height="14" transform="rotate(45 100 10)" stroke="#D4AF37" strokeWidth="0.75" fill="none"/>
-            <line x1="115" y1="10" x2="200" y2="10" stroke="#D4AF37" strokeWidth="0.5" opacity="0.5"/>
-          </svg>
-          <p style={{ maxWidth: "660px", margin: "1rem auto 0", fontFamily: "var(--font-body)", color: "var(--champagne)", fontSize: "1.1rem" }}>
-            Blue-chip tangible assets offer asymmetric downside resilience and historical capital growth
-            uncorrelated with public equity volatility. Simulate your collection's generational trajectory below.
-          </p>
-        </div>
-
-        <div className="advisory-panel" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3rem", marginTop: "3rem", background: "rgba(18,18,32,0.6)", border: "1px solid var(--gold)", padding: "2.5rem", boxShadow: "0 25px 60px rgba(0,0,0,0.8)" }}>
+        <header className="chapter" data-reveal>
+          <p className="folio">03 / Allocation</p>
+          <h2>Portfolio <em>study</em></h2>
+        </header>
+        <p className="model-note">Adjust the amount and holding period to explore an illustrative scenario. Actual returns may differ.</p>
+        <div className="advisory-panel" data-reveal>
           {/* Controls Column */}
           <div style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
             <div>
@@ -85,7 +75,7 @@ export default function PortfolioCalculator({ onOpenConcierge, onShowToast }) {
                 </span>
               </div>
               <input
-                type="range"
+                type="range" aria-label="Capital allocation"
                 min="500000"
                 max="20000000"
                 step="250000"
@@ -111,7 +101,7 @@ export default function PortfolioCalculator({ onOpenConcierge, onShowToast }) {
                 </span>
               </div>
               <input
-                type="range"
+                type="range" aria-label="Holding period"
                 min="3"
                 max="30"
                 step="1"
@@ -158,6 +148,11 @@ export default function PortfolioCalculator({ onOpenConcierge, onShowToast }) {
                 <span>({((estimatedGain / allocation) * 100).toFixed(0)}%)</span>
               </div>
 
+              <div className="projection" aria-hidden="true">
+                {Array.from({ length: 16 }, (_, i) => (
+                  <i key={i} style={{ height: (100 * Math.pow(1 + currentCagr.rate, horizonYears * (i / 15 - 1))) + "%", transitionDelay: (i * 28) + "ms" }} />
+                ))}
+              </div>
               <div className="gold-rule" style={{ margin: "1.5rem 0" }}></div>
 
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem", fontFamily: "var(--font-ui)" }}>

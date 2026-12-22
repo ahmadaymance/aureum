@@ -2,6 +2,7 @@ import React from "react";
 
 export default function Philosophy() {
   return (
+    <>
     <section id="philosophy" className="advisory-note">
       <p className="folio" data-reveal>Our philosophy</p>
       <div data-reveal>
@@ -10,5 +11,9 @@ export default function Philosophy() {
         <a href="#services">Explore our services ↗</a>
       </div>
     </section>
+    <div className="gallery-walk" aria-hidden="true">
+      <div><img src="/images/salon.png" alt="" /><span>Aureum</span></div>
+    </div>
+    </>
   );
 }

@@ -80,7 +80,7 @@ body {
   line-height: 1.8;
   color: var(--ivory);
   background-color: var(--obsidian);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img {
@@ -2012,11 +2012,6 @@ button {
       animation: recede linear both;
       animation-timeline: --opening;
       animation-range: exit 0% exit 100%;
-    }
-    .gallery-art, .journal-card {
-      animation: uncover linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 65%;
     }
   }
 }

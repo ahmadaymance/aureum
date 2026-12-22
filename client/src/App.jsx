@@ -37,26 +37,62 @@ export default function App() {
     }, 4500);
   };
 
-  // Scroll reveal observer for elements with [data-reveal]
   useEffect(() => {
-    const elements = document.querySelectorAll("[data-reveal]");
-    if (!elements.length) return;
+    const root = document.querySelector(".aureum-app");
+    const walk = root.querySelector(".gallery-walk");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("revealed");
+        } else if (entry.boundingClientRect.top > window.innerHeight) {
+          entry.target.classList.remove("revealed");
+        }
+      }
+    }, { rootMargin: "0px 0px -6% 0px" });
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("revealed");
-            observer.unobserve(entry.target);
-          }
+    const watch = node => {
+      if (!(node instanceof Element)) return;
+      if (node.matches("[data-reveal]")) observer.observe(node);
+      node.querySelectorAll("[data-reveal]").forEach(el => observer.observe(el));
+    };
+    watch(root);
+    const updates = new MutationObserver(records => {
+      records.forEach(record => {
+        record.addedNodes.forEach(watch);
+        record.removedNodes.forEach(node => {
+          if (!(node instanceof Element)) return;
+          observer.unobserve(node);
+          node.querySelectorAll("[data-reveal]").forEach(el => observer.unobserve(el));
         });
-      },
-      { root: null, rootMargin: "0px 0px -60px 0px", threshold: 0.1 }
-    );
+      });
+    });
+    updates.observe(root, { childList: true, subtree: true });
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [selectedArtwork, isConciergeOpen, isPVROpen, comparingPair]);
+    let frame;
+    const render = () => {
+      frame = null;
+      const rect = walk.getBoundingClientRect();
+      const viewport = window.innerHeight;
+      if (reduced.matches) return;
+      const progress = Math.min(1, Math.max(0, (viewport - rect.top) / rect.height));
+      walk.style.setProperty("--travel", progress);
+      root.style.setProperty("--read", window.scrollY / Math.max(1, document.documentElement.scrollHeight - viewport));
+    };
+    const schedule = () => { frame ??= requestAnimationFrame(render); };
+    render();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    reduced.addEventListener("change", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      reduced.removeEventListener("change", schedule);
+      observer.disconnect();
+      updates.disconnect();
+    };
+  }, []);
 
   // Handler for inquiring directly from Artwork Dossier
   const handleInquireFromArtwork = (art) => {
