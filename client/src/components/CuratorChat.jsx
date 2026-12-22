@@ -1,260 +1,94 @@
-import React, { useState, useRef, useEffect } from "react";
-import { MessageSquare, X, Send, Sparkles, Shield, User, Bot } from "lucide-react";
+import React, { useState, useEffect, useRef } from "react";
+import { ArrowUp, X } from "lucide-react";
 
-export default function CuratorChat({ onOpenConcierge, onOpenPVR, onSelectArtworkId }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const [showLauncher, setShowLauncher] = useState(false);
+const topics = [
+  { label:"Private viewing", match:/view|salon|invitation|passcode/, action:"room",
+    text:"Have an invitation code? Enter it in the private viewing room. For an in-person visit, request a consultation and choose your salon." },
+  { label:"Advisory fees", match:/fees?|cost|commission|pricing/, action:"consult",
+    text:"The advisory fee is typically 3–5% of a private acquisition. An advisor can explain the scope and terms for your collection." },
+  { label:"Art storage", match:/storage|custody|freeport|vault|conservation/, action:"consult",
+    text:"We can discuss climate-controlled storage, transport and conservation. Tell your advisor about the medium, size and current location of your work." },
+  { label:"Convergence", match:/convergence|emerald/, action:"art",
+    text:"Émile Vaneau painted Convergence in 2024 using emerald pigment and gold leaf. Open the work to inspect its surface or explore its provenance." },
+  { label:"Membership", match:/member|join|apply|application/, action:"membership",
+    text:"Start with your collector profile, then choose your interests, acquisition budget and preferred way to meet." }
+];
 
-  useEffect(() => {
-    const rail = document.querySelector(".exhibition-rail");
-    if (!rail) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      setShowLauncher(entry.boundingClientRect.bottom <= 0);
-    });
-    observer.observe(rail);
-    return () => observer.disconnect();
-  }, []);
-
-  const [messages, setMessages] = useState([
-    {
-      sender: "curator",
-      text: "Good day. I am Lady Sterling's advisory liaison at Aureum. How may I discreetly assist your collection aspirations today?"
-    }
-  ]);
+export default function CuratorChat({ onOpenConcierge, onOpenPVR, onSelectArtworkId, onMembership }) {
+  const [open, setOpen] = useState(false);
+  const [show, setShow] = useState(false);
+  const [messages, setMessages] = useState([{text:"Welcome to Aureum. What would you like to explore?"}]);
   const [input, setInput] = useState("");
-  const messagesEndRef = useRef(null);
-
-  const cannedAnswers = {
-    freeport: "Aureum holds bonded vault status in the Geneva and Luxembourg FreePorts. Acquisitions can be transacted and stored indefinitely under suspended customs tariffs and VAT, with 24/7 biometric isolation and climate logging (20°C, 50% RH).",
-    fees: "Our advisory fee structure operates on a transparent fiduciary percentage model (typically 3%–5% upon successful private treaty acquisition), fully creditable against due diligence and physical inspection expenses.",
-    viewing: "Private viewings are arranged strictly under non-disclosure protocol at our London Mayfair, Geneva, or New York Fifth Avenue salons. You may schedule a private consultation anytime using our Patron Application.",
-    convergence: "'Convergence' (Émile Vaneau, 2024) is a museum-grade geometric composition combining pulverized emerald pigment with hand-beaten 24k gold leaf. It is currently offered privately under exclusive secondary mandate."
-  };
-
-  const chips = [
-    { label: "FreePort Custody", key: "freeport" },
-    { label: "Advisory Fee Model", key: "fees" },
-    { label: "Private Viewing Protocol", key: "viewing" },
-    { label: "Inquire on 'Convergence'", key: "convergence" }
-  ];
-
+  const [typing, setTyping] = useState(false);
+  const timer = useRef();
+  const log = useRef();
+  const launcher = useRef();
+  const field = useRef();
   useEffect(() => {
-    if (isOpen) {
-      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-    }
-  }, [messages, isOpen]);
+    const hero = document.getElementById("hero");
+    const observer = new IntersectionObserver(([entry]) => setShow(!entry.isIntersecting));
+    observer.observe(hero);
+    return () => { clearTimeout(timer.current); observer.disconnect(); };
+  }, []);
+  useEffect(() => {
+    if (open) field.current?.focus({ preventScroll:true });
+  }, [open]);
+  useEffect(() => {
+    if (log.current) log.current.scrollTop = log.current.scrollHeight;
+  }, [messages, open, typing]);
 
-  const handleSend = (textToSend) => {
-    const query = textToSend || input;
-    if (!query.trim()) return;
-
-    const userMsg = { sender: "user", text: query };
-    setMessages((prev) => [...prev, userMsg]);
-    if (!textToSend) setInput("");
-
-    // Simulate curator response
-    setTimeout(() => {
-      let reply = "Thank you for your inquiry. A Senior Advisory Partner has noted your question and is available for a direct confidential telephone or salon briefing.";
-      const lower = query.toLowerCase();
-
-      if (lower.includes("freeport") || lower.includes("tax") || lower.includes("storage")) {
-        reply = cannedAnswers.freeport;
-      } else if (lower.includes("fee") || lower.includes("cost") || lower.includes("commission")) {
-        reply = cannedAnswers.fees;
-      } else if (lower.includes("view") || lower.includes("salon") || lower.includes("appointment")) {
-        reply = cannedAnswers.viewing;
-      } else if (lower.includes("convergence") || lower.includes("emerald")) {
-        reply = cannedAnswers.convergence;
-      }
-
-      setMessages((prev) => [...prev, { sender: "curator", text: reply }]);
-    }, 600);
+  const actions = {
+    consult:["Request a consultation",onOpenConcierge],
+    membership:["Apply for membership",onMembership],
+    room:["Open viewing room",onOpenPVR],
+    art:["Explore Convergence",() => onSelectArtworkId("art-convergence")]
   };
+  function send(question) {
+    const text = question.trim();
+    if (!text || typing) return;
+    const topic = topics.find(t => t.match.test(text)) || {
+      text:"For tailored advice, request a consultation. Include your question in the form so the advisor receives it.", action:"consult"
+    };
+    setMessages(old => [...old, { user:true, text }]);
+    setTyping(true);
+    timer.current = setTimeout(() => {
+      setMessages(old => [...old, { text:topic.text, action:topic.action }]);
+      setTyping(false);
+    }, 650);
+  }
+  function close() {
+    setOpen(false);
+    requestAnimationFrame(() => launcher.current?.focus({ preventScroll:true }));
+  }
 
-  return (
-    <>
-      {/* Floating Trigger Button */}
-      <div style={{ position: "fixed", bottom: "2rem", left: "2rem", zIndex: 900 }}>
-        {!isOpen && showLauncher ? (
-          <button
-            onClick={() => setIsOpen(true)}
-            style={{
-              background: "rgba(12,12,24,0.92)",
-              border: "1px solid var(--gold)",
-              color: "var(--gold-light)",
-              padding: "0.75rem 1.4rem",
-              borderRadius: "30px",
-              boxShadow: "0 10px 30px rgba(0,0,0,0.8), 0 0 20px rgba(212,175,55,0.25)",
-              display: "flex",
-              alignItems: "center",
-              gap: "0.6rem",
-              fontFamily: "var(--font-ui)",
-              fontSize: "0.8rem",
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              cursor: "pointer",
-              transition: "all 0.3s var(--ease-elegant)"
-            }}
-          >
-            <Sparkles size={15} color="#D4AF37" />
-            <span>Advisory Concierge</span>
-          </button>
-        ) : null}
+  return <>
+    {show && !open && <button className="chat-launch" ref={launcher} aria-label="Open concierge chat" onClick={() => setOpen(true)}>
+      <img src="/aureum.svg" alt=""/><span>Concierge</span>
+    </button>}
+    {open && <aside className="concierge" aria-label="Concierge chat" onKeyDown={e => { if (e.key === "Escape") close(); }}>
+      <header>
+        <img src="/aureum.svg" alt=""/>
+        <div><h2>Concierge</h2><small>Automated guide</small></div>
+        <button aria-label="Close chat" onClick={close}><X size={19}/></button>
+      </header>
+      <div className="dialogue" role="log" ref={log}>
+        {messages.map((message,i) => (
+          <div className={message.user ? "question" : "answer"} key={i}>
+            <p>{message.text}</p>
+            {message.action && <button onClick={() => { setOpen(false); actions[message.action][1](); }}>
+              {actions[message.action][0]} ↗
+            </button>}
+          </div>
+        ))}
+        {typing && <div className="typing" role="status" aria-label="Preparing response"><i/><i/><i/></div>}
       </div>
-
-      {/* Chat Window */}
-      {isOpen && (
-        <div
-          style={{
-            position: "fixed",
-            bottom: "2rem",
-            left: "2rem",
-            width: "min(380px, calc(100vw - 4rem))",
-            height: "min(520px, calc(100dvh - 4rem))",
-            background: "#0c0c18",
-            border: "1px solid var(--gold)",
-            boxShadow: "0 25px 60px rgba(0,0,0,0.9), 0 0 30px rgba(212,175,55,0.2)",
-            zIndex: 1000,
-            display: "flex",
-            flexDirection: "column",
-            overflow: "hidden",
-            animation: "fadeIn 0.3s ease"
-          }}
-        >
-          {/* Header */}
-          <div
-            style={{
-              background: "linear-gradient(90deg, #16162a 0%, #0c0c18 100%)",
-              borderBottom: "1px solid rgba(212,175,55,0.3)",
-              padding: "1rem",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center"
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
-              <div
-                style={{
-                  width: "30px",
-                  height: "30px",
-                  borderRadius: "50%",
-                  border: "1px solid var(--gold)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  background: "rgba(212,175,55,0.15)",
-                  color: "var(--gold)"
-                }}
-              >
-                <Shield size={16} />
-              </div>
-              <div>
-                <strong style={{ fontFamily: "var(--font-display)", color: "var(--ivory)", fontSize: "0.95rem", display: "block" }}>
-                  AUREUM Advisory Desk
-                </strong>
-                <span style={{ fontSize: "0.65rem", color: "#34d399", fontFamily: "var(--font-ui)", letterSpacing: "0.1em", textTransform: "uppercase" }}>
-                  ● Confidential Active Liaison
-                </span>
-              </div>
-            </div>
-
-            <button
-              onClick={() => setIsOpen(false)}
-              style={{ background: "transparent", border: "none", color: "var(--platinum)", cursor: "pointer" }}
-            >
-              <X size={18} />
-            </button>
-          </div>
-
-          {/* Messages Body */}
-          <div
-            style={{
-              flex: 1,
-              padding: "1rem",
-              overflowY: "auto",
-              display: "flex",
-              flexDirection: "column",
-              gap: "0.85rem",
-              background: "radial-gradient(circle at 50% 10%, #141424 0%, #08080e 100%)"
-            }}
-          >
-            {messages.map((m, idx) => (
-              <div
-                key={idx}
-                style={{
-                  alignSelf: m.sender === "user" ? "flex-end" : "flex-start",
-                  maxWidth: "85%",
-                  background: m.sender === "user" ? "rgba(212,175,55,0.18)" : "rgba(22,22,42,0.8)",
-                  border: `1px solid ${m.sender === "user" ? "var(--gold)" : "rgba(212,175,55,0.2)"}`,
-                  padding: "0.75rem 1rem",
-                  color: "var(--ivory)",
-                  fontFamily: "var(--font-body)",
-                  fontSize: "0.95rem",
-                  lineHeight: "1.5"
-                }}
-              >
-                {m.text}
-              </div>
-            ))}
-            <div ref={messagesEndRef} />
-          </div>
-
-          {/* Prompt Chips */}
-          <div style={{ padding: "0.5rem 0.8rem", background: "rgba(10,10,18,0.9)", borderTop: "1px solid rgba(212,175,55,0.15)", display: "flex", gap: "0.35rem", overflowX: "auto" }}>
-            {chips.map((c) => (
-              <button
-                key={c.key}
-                onClick={() => handleSend(cannedAnswers[c.key])}
-                style={{
-                  whiteSpace: "nowrap",
-                  background: "rgba(22,22,42,0.6)",
-                  border: "1px solid rgba(212,175,55,0.25)",
-                  color: "var(--champagne)",
-                  padding: "0.3rem 0.6rem",
-                  fontSize: "0.7rem",
-                  fontFamily: "var(--font-ui)",
-                  cursor: "pointer"
-                }}
-              >
-                {c.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Input Box */}
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              handleSend();
-            }}
-            style={{ padding: "0.75rem", background: "#0c0c18", borderTop: "1px solid rgba(212,175,55,0.25)", display: "flex", gap: "0.5rem" }}
-          >
-            <input
-              type="text"
-              placeholder="Ask an advisory question..."
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              style={{
-                flex: 1,
-                background: "rgba(18,18,32,0.8)",
-                border: "1px solid rgba(212,175,55,0.3)",
-                padding: "0.5rem 0.75rem",
-                color: "var(--ivory)",
-                fontSize: "0.85rem",
-                fontFamily: "var(--font-ui)",
-                outline: "none"
-              }}
-            />
-            <button
-              type="submit"
-              className="btn-gold"
-              style={{ padding: "0.5rem 0.85rem", display: "flex", alignItems: "center", justifyContent: "center" }}
-            >
-              <Send size={14} />
-            </button>
-          </form>
-        </div>
-      )}
-    </>
-  );
+      <div className="topics">{topics.map(t =>
+        <button key={t.label} disabled={typing} onClick={() => send(t.label)}>{t.label}</button>
+      )}</div>
+      <form onSubmit={event => { event.preventDefault(); if (!typing) { send(input); setInput(""); } }}>
+        <input ref={field} aria-label="Message" placeholder="Ask about the collection…" value={input} onChange={e => setInput(e.target.value)}/>
+        <button aria-label="Send message" disabled={typing || !input.trim()}><ArrowUp size={20}/></button>
+      </form>
+    </aside>}
+  </>;
 }

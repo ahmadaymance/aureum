@@ -28,7 +28,7 @@ export default function Navbar({ onOpenConcierge, onOpenVault, onOpenPVR }) {
       <nav id="main-nav" className={`nav ${scrolled ? "nav--scrolled" : ""}`}>
         <div className="nav-inner" style={{ maxWidth: "1440px", margin: "0 auto", padding: "0 2rem" }}>
           <a href="#hero" className="nav-logo" id="nav-logo" style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-            <span>AUREUM</span>
+            <span><img className="aureum-mark" src="/aureum.svg" alt=""/>AUREUM</span>
 
           </a>
 

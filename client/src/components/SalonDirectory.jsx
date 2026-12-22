@@ -149,7 +149,7 @@ export default function SalonDirectory({ onOpenConcierge }) {
             <div style={{ marginTop: "2.5rem", paddingTop: "1.5rem", borderTop: "1px solid rgba(212,175,55,0.2)" }}>
               <button
                 className="btn-gold"
-                onClick={onOpenConcierge}
+                onClick={() => onOpenConcierge(current.city)}
                 style={{ width: "100%", padding: "0.85rem", fontSize: "0.85rem", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}
               >
                 <Calendar size={15} />

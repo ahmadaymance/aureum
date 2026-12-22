@@ -23,7 +23,8 @@ export default function App() {
   const [selectedArtwork, setSelectedArtwork] = useState(null);
   const [inquiryArtwork, setInquiryArtwork] = useState(null);
   const [comparingPair, setComparingPair] = useState(null); // [artA, artB]
-  const [isConciergeOpen, setIsConciergeOpen] = useState(false);
+  const [request, setRequest] = useState(null);
+  const consult = () => setRequest({});
   const [isPVROpen, setIsPVROpen] = useState(false);
   const [isVaultOpen, setIsVaultOpen] = useState(false);
   const [toasts, setToasts] = useState([]);
@@ -106,13 +107,13 @@ export default function App() {
     <div className="aureum-app">
       {/* Navigation */}
       <Navbar
-        onOpenConcierge={() => setIsConciergeOpen(true)}
+        onOpenConcierge={() => setRequest({membership:true})}
         onOpenVault={() => setIsVaultOpen(true)}
         onOpenPVR={() => setIsPVROpen(true)}
       />
 
       {/* Hero */}
-      <Hero onOpenConcierge={() => setIsConciergeOpen(true)} />
+      <Hero onOpenConcierge={consult} />
 
       {/* Philosophy */}
       <Philosophy />
@@ -125,32 +126,32 @@ export default function App() {
       />
 
       {/* Three Pillars Services */}
-      <Services onOpenConcierge={() => setIsConciergeOpen(true)} />
+      <Services onOpenConcierge={topic => setRequest({topic})} />
 
       {/* Generational Capital Allocation & Portfolio Calculator */}
       <PortfolioCalculator
-        onOpenConcierge={() => setIsConciergeOpen(true)}
+        onOpenConcierge={consult}
         onShowToast={showToast}
       />
 
       {/* Global Private Salons & Bonded Vaults Directory */}
-      <SalonDirectory onOpenConcierge={() => setIsConciergeOpen(true)} />
+      <SalonDirectory onOpenConcierge={city => setRequest({ meeting: city + " salon" })} />
 
       {/* Curatorial Monographs / Journal */}
-      <Journal onOpenConcierge={() => setIsConciergeOpen(true)} />
+      <Journal onOpenConcierge={consult} />
 
       {/* The Aureum Journey */}
-      <Journey onOpenConcierge={() => setIsConciergeOpen(true)} />
+      <Journey onOpenConcierge={consult} />
 
       {/* Figures & Stats */}
       <Numbers />
 
       {/* Membership Invitation CTA */}
-      <MembershipCTA onOpenConcierge={() => setIsConciergeOpen(true)} />
+      <MembershipCTA onOpenConcierge={() => setRequest({membership:true})} />
 
       {/* Footer */}
       <Footer
-        onOpenConcierge={() => setIsConciergeOpen(true)}
+        onOpenConcierge={consult}
         onShowToast={showToast}
       />
 
@@ -179,9 +180,7 @@ export default function App() {
       {inquiryArtwork && (
         <InquiryModal
           artwork={inquiryArtwork}
-          isOpen={true}
           onClose={() => setInquiryArtwork(null)}
-          onShowToast={showToast}
         />
       )}
 
@@ -193,12 +192,11 @@ export default function App() {
         onInquire={handleInquireFromArtwork}
       />}
 
-      {/* Multi-Step Concierge Application */}
-      <ConciergeModal
-        isOpen={isConciergeOpen}
-        onClose={() => setIsConciergeOpen(false)}
-        onShowToast={showToast}
-      />
+      {request && <ConciergeModal
+        membership={request.membership}
+        context={request}
+        onClose={() => setRequest(null)}
+      />}
 
       {/* Authenticated VIP Patron Vault */}
       {isVaultOpen && <PatronVaultModal
@@ -207,7 +205,8 @@ export default function App() {
 
       {/* Floating Confidential Advisory Concierge Desk */}
       <CuratorChat
-        onOpenConcierge={() => setIsConciergeOpen(true)}
+        onMembership={() => setRequest({membership:true})}
+        onOpenConcierge={consult}
         onOpenPVR={() => setIsPVROpen(true)}
         onSelectArtworkId={(id) => {
           // Find artwork by id

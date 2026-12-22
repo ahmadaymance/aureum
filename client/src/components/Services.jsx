@@ -97,7 +97,7 @@ export default function Services({ onOpenConcierge }) {
                 className="btn-gold"
                 onClick={() => {
                   setSelectedService(null);
-                  onOpenConcierge();
+                  onOpenConcierge(selectedService.title);
                 }}
               >
                 Inquire on this Service

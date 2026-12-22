@@ -14,7 +14,7 @@ export function Room({ label, onClose, children }) {
       onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="room-sheet">
         <header className="room-bar">
-          <strong>AUREUM</strong><span>{label}</span>
+          <strong><img className="aureum-mark" src="/aureum.svg" alt=""/>AUREUM</strong><span>{label}</span>
           <button aria-label={"Close " + label} onClick={onClose}><X size={20}/></button>
         </header>
         {children}

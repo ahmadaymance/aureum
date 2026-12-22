@@ -52,7 +52,7 @@ export default function Footer({ onOpenConcierge, onShowToast }) {
         </div>
 
         <div className="footer-content">
-          <a className="footer-logo" href="#hero">AUREUM</a>
+          <a className="footer-logo" href="#hero"><img className="aureum-mark" src="/aureum.svg" alt=""/>AUREUM</a>
           <p className="footer-tagline">Private Art Advisory &amp; Collection Curation</p>
           <div className="footer-rule" aria-hidden="true"></div>
           <div className="footer-locations">

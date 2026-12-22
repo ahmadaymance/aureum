@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#e2bf80">
+  <title>Aureum</title>
+  <path fill="none" stroke="#e2bf80" stroke-width="2" d="M32 2 60 55H4Z M15 48h34"/>
+  <path fill-rule="evenodd" d="M32 10 52 52H39v-2h4l-4-10H23l-4 10h5v2H12l19-42Zm-1 12-7 16h14Z"/>
+  <path d="m32 41 4 7-4 7-4-7zM22 59h20v2H22z"/>
+</svg>

@@ -25,21 +25,23 @@ router.post("/", (req, res) => {
       });
     }
 
+    const consultation = req.body.requestType === "consultation";
     const application = db.submitApplication({
-      patronType: patronType || "Private Collector",
-      collectingFocus: collectingFocus || ["Post-War & Modern Blue-Chip"],
-      budgetHorizon: budgetHorizon || "$1M — $5M",
+      requestType: consultation ? "consultation" : "membership",
+      patronType: consultation ? undefined : patronType || "Private Collector",
+      collectingFocus: consultation ? undefined : collectingFocus || ["Post-War & Modern Blue-Chip"],
+      budgetHorizon: consultation ? undefined : budgetHorizon || "$1M — $5M",
       fullName,
       email,
       phone: phone || "Undisclosed",
-      jurisdiction: jurisdiction || "Europe / North America",
-      confidentialNotes: confidentialNotes || "Standard membership consideration",
+      jurisdiction: jurisdiction || "Undisclosed",
+      confidentialNotes: confidentialNotes || (consultation ? "Consultation request" : "Standard membership consideration"),
       preferredConsultation: preferredConsultation || "Secure Video Consultation"
     });
 
     res.status(201).json({
       success: true,
-      message: "Application submitted to the Aureum Membership Board.",
+      message: consultation ? "Consultation request received." : "Application submitted to the Aureum Membership Board.",
       referenceNumber: application.id,
       data: application
     });

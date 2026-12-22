@@ -93,48 +93,10 @@ export default function Collection({ onSelectArtwork, onOpenPVR, onCompareArtwor
 
         {/* Floating Compare Drawer Bar */}
         {compareList.length > 0 && (
-          <div
-            style={{
-              position: "sticky",
-              top: "5.5rem",
-              zIndex: 80,
-              background: "rgba(12,12,24,0.95)",
-              border: "1px solid var(--gold)",
-              padding: "0.75rem 1.5rem",
-              borderRadius: "4px",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              marginBottom: "2rem",
-              boxShadow: "0 10px 30px rgba(0,0,0,0.8)"
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
-              <Scale size={18} color="#D4AF37" />
-              <span style={{ fontFamily: "var(--font-ui)", fontSize: "0.85rem", color: "var(--ivory)" }}>
-                Selected for Comparison:{" "}
-                <strong>{compareList.map((c) => c.title).join(" vs ")}</strong>
-                {compareList.length === 1 && " (Select 1 more artwork)"}
-              </span>
-            </div>
-
-            <div style={{ display: "flex", gap: "0.5rem" }}>
-              {compareList.length === 2 && (
-                <button
-                  className="btn-gold"
-                  onClick={() => onCompareArtworks(compareList[0], compareList[1])}
-                  style={{ padding: "0.4rem 1rem", fontSize: "0.75rem" }}
-                >
-                  Launch Side-by-Side Comparison
-                </button>
-              )}
-              <button
-                onClick={() => setCompareList([])}
-                style={{ background: "transparent", border: "1px solid rgba(212,175,55,0.3)", color: "var(--platinum)", padding: "0.4rem 0.8rem", fontSize: "0.75rem", cursor: "pointer" }}
-              >
-                Clear
-              </button>
-            </div>
+          <div className="compare-tray">
+            <span aria-live="polite">{compareList.map(work => work.title).join("  /  ")}{compareList.length === 1 && " · Choose one more work"}</span>
+            {compareList.length === 2 && <button className="btn-gold" onClick={() => onCompareArtworks(...compareList)}>Compare works ↗</button>}
+            <button onClick={() => setCompareList([])}>Clear</button>
           </div>
         )}
 
@@ -177,7 +139,7 @@ export default function Collection({ onSelectArtwork, onOpenPVR, onCompareArtwor
                     {/* Compare Button */}
                     <button
                       onClick={(e) => toggleCompare(item, e)}
-                      title="Add to comparative analysis"
+                      aria-pressed={isComparing} aria-label={"Compare " + item.title}
                       style={{
                         position: "absolute",
                         top: "1rem",
