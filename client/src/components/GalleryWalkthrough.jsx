@@ -2,12 +2,23 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, List, X } from "lucide-react";
 import "../walkthrough.css";
 
+const rooms = [
+  { id: "geometry", name: "Geometry and Light" },
+  { id: "material", name: "Form and Material" },
+];
+
+const materialCategories = new Set(["sculptural", "blue-chip"]);
+
 export default function GalleryWalkthrough({ onClose, onSelectArtwork }) {
   const dialogRef = useRef(null);
   const [artworks, setArtworks] = useState(null);
   const [loadFailed, setLoadFailed] = useState(false);
+  const [roomIndex, setRoomIndex] = useState(0);
   const [station, setStation] = useState(0);
-  const selected = artworks?.[station];
+  const room = rooms[roomIndex];
+  const isFirstRoom = roomIndex === 0;
+  const works = artworks?.filter(work => room.id === (materialCategories.has(work.category) ? "material" : "geometry"));
+  const selected = works?.[station];
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
@@ -40,7 +51,12 @@ export default function GalleryWalkthrough({ onClose, onSelectArtwork }) {
 
   const move = (direction) => {
     if (!selected) return;
-    setStation(current => Math.max(0, Math.min(artworks.length - 1, current + direction)));
+    setStation(current => Math.max(0, Math.min(works.length - 1, current + direction)));
+  };
+
+  const changeRoom = () => {
+    setRoomIndex(isFirstRoom ? 1 : 0);
+    setStation(0);
   };
 
   const handleKey = (event) => {
@@ -65,7 +81,10 @@ export default function GalleryWalkthrough({ onClose, onSelectArtwork }) {
       <header className="walk-header">
         <div>
           <img src="/aureum.svg" alt="" />
-          <h2 id="walkthrough-title">The Aureum Gallery</h2>
+          <div>
+            <h2 id="walkthrough-title">The Aureum Gallery</h2>
+            <p className="walk-room-name" role="status">Room {roomIndex + 1} of {rooms.length} · {room.name}</p>
+          </div>
         </div>
         <div>
           <a href="#collection" onClick={showList}><List size={18} aria-hidden="true" /> List view</a>
@@ -73,14 +92,14 @@ export default function GalleryWalkthrough({ onClose, onSelectArtwork }) {
         </div>
       </header>
 
-      <div className="walk-stage">
-        <div className="walk-world" style={{ "--station": station, "--works": artworks?.length || 0 }}>
+      <div key={room.id} className="walk-stage" data-room={room.id}>
+        <div className="walk-world" style={{ "--station": station, "--works": works?.length || 0 }}>
           <div className="walk-floor" aria-hidden="true" />
           <div className="walk-ceiling" aria-hidden="true" />
           <div className="walk-return walk-return--start" aria-hidden="true" />
           <div className="walk-return walk-return--end" aria-hidden="true" />
           <div className="walk-bay walk-bay--empty" style={{ "--bay-index": 0 }} aria-hidden="true" />
-          {artworks?.map((work, index) => (
+          {works?.map((work, index) => (
             <div className="walk-bay" key={work.id} style={{ "--bay-index": index + 1 }}>
               <button
                 className="walk-work"
@@ -93,7 +112,7 @@ export default function GalleryWalkthrough({ onClose, onSelectArtwork }) {
               </button>
             </div>
           ))}
-          <div className="walk-bay walk-bay--empty" style={{ "--bay-index": (artworks?.length || 0) + 1 }} aria-hidden="true" />
+          <div className="walk-bay walk-bay--empty" style={{ "--bay-index": (works?.length || 0) + 1 }} aria-hidden="true" />
         </div>
         {!selected && (
           <p className="walk-message" role="status">
@@ -103,25 +122,33 @@ export default function GalleryWalkthrough({ onClose, onSelectArtwork }) {
         )}
       </div>
 
-      {selected && (
-        <footer className="walk-footer">
-          <div className="walk-caption" aria-live="polite" aria-atomic="true">
-            <button onClick={() => onSelectArtwork(selected)} aria-label={`Open dossier for ${selected.title}`}>
-              {selected.title} <ArrowUpRight size={16} aria-hidden="true" />
-            </button>
-            <p>{selected.artist}, {selected.year}</p>
-          </div>
-          <nav className="walk-navigation" aria-label="Gallery navigation">
-            <button aria-label="Previous work" aria-disabled={station === 0} onClick={() => move(-1)}>
-              <ArrowLeft size={21} aria-hidden="true" />
-            </button>
-            <span>{station + 1} / {artworks.length}</span>
-            <button aria-label="Next work" aria-disabled={station === artworks.length - 1} onClick={() => move(1)}>
-              <ArrowRight size={21} aria-hidden="true" />
-            </button>
-          </nav>
-        </footer>
-      )}
+      <footer className="walk-footer">
+        {selected && (
+          <>
+            <div className="walk-caption" aria-live="polite" aria-atomic="true">
+              <button onClick={() => onSelectArtwork(selected)} aria-label={`Open dossier for ${selected.title}`}>
+                {selected.title} <ArrowUpRight size={16} aria-hidden="true" />
+              </button>
+              <p>{selected.artist}, {selected.year}</p>
+            </div>
+            <nav className="walk-navigation" aria-label="Artwork navigation">
+              <button aria-label="Previous work" aria-disabled={station === 0} onClick={() => move(-1)}>
+                <ArrowLeft size={21} aria-hidden="true" />
+              </button>
+              <span>{station + 1} / {works.length}</span>
+              <button aria-label="Next work" aria-disabled={station === works.length - 1} onClick={() => move(1)}>
+                <ArrowRight size={21} aria-hidden="true" />
+              </button>
+            </nav>
+          </>
+        )}
+        <nav className="walk-room-navigation" aria-label="Room navigation">
+          <button onClick={changeRoom}>
+            {isFirstRoom ? <>Next room <ArrowRight size={18} aria-hidden="true" /></> :
+              <><ArrowLeft size={18} aria-hidden="true" /> Previous room</>}
+          </button>
+        </nav>
+      </footer>
     </dialog>
   );
 }

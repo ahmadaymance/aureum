@@ -27,7 +27,7 @@ html:has(.walkthrough[open]) { overflow: hidden; }
 .walk-header > div, .walk-navigation { display: flex; align-items: center; gap: clamp(.35rem, 1vw, .85rem); }
 .walk-header img { width: 30px; flex: none; }
 .walk-header h2 { font: 400 clamp(1rem, 2.4vw, 1.8rem)/1.12 var(--font-display); letter-spacing: -.03em; }
-.walk-header :is(a, button), .walk-navigation button {
+.walk-header :is(a, button), .walk-navigation button, .walk-room-navigation button {
   display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
   min-height: 44px; min-width: 44px; padding: .3rem .6rem;
   background: transparent; border: 1px solid var(--walk-rule);
@@ -45,11 +45,15 @@ html:has(.walkthrough[open]) { overflow: hidden; }
 }
 .walk-caption button:hover { color: var(--walk-bronze); text-decoration: underline; }
 .walk-caption svg { flex: none; }
-.walk-caption p, .walk-navigation span {
+.walk-caption p, .walk-navigation span, .walk-room-name {
   color: #5b5145; font: .85rem/1.4 var(--font-ui);
 }
-.walk-navigation { flex: none; white-space: nowrap; }
+.walk-room-name { margin-top: .18rem; }
+.walk-navigation { flex: none; white-space: nowrap; margin-left: auto; }
 .walk-navigation button[aria-disabled="true"] { opacity: .45; cursor: default; }
+.walk-room-navigation:only-child { margin-left: auto; }
+.walk-room-navigation button { padding-inline: .85rem; background: var(--walk-ink); color: var(--walk-paper); border-color: var(--walk-ink); }
+.walk-room-navigation button:hover { background: var(--walk-bronze); border-color: var(--walk-bronze); }
 
 .walk-stage {
   --bay: clamp(305px, 36vw, 610px);
@@ -57,12 +61,24 @@ html:has(.walkthrough[open]) { overflow: hidden; }
   --art-height: min(36dvh, 25rem);
   --depth: 900px;
   --plaster: linear-gradient(180deg, #c4b7a4 0, #f1e8d8 26%, #eee2ce 70%, #cfc0a8 100%);
+  --spotlight: radial-gradient(ellipse 50% 59% at 50% 43%, #fffae5 0%, #fff1d7a0 50%, transparent 100%);
+  --floor-light: #b4a08a;
+  --floor-color: #81776b;
   position: relative;
   overflow: hidden;
   background: var(--plaster);
   perspective: clamp(620px, 85vw, 1450px);
   perspective-origin: 50% 47%;
 }
+.walk-stage[data-room="material"] {
+  --plaster: linear-gradient(180deg, #aeb2af, #e0e1d8 30%, #d7d9cf 65%, #b1b4aa);
+  --spotlight: radial-gradient(ellipse 49% 55% at 50% 39%, #fffbed 0%, #fffef384 55%, transparent 100%);
+  --floor-light: #989a91;
+  --floor-color: #646661;
+  --art-height: min(39dvh, 27rem);
+}
+.walk-stage[data-room="material"] .walk-ceiling { background: linear-gradient(180deg, #979c96, #d4d6cb 28%, #8d938b); }
+.walk-stage[data-room="material"] .walk-return { background: linear-gradient(180deg, #9da39d, #c3c7bb 50%, #a6aa9f); }
 .walk-world {
   --wall-width: calc((var(--works) + 2) * var(--bay));
   /* Moving along the wall keeps the current work at a fixed viewing distance. */
@@ -82,10 +98,10 @@ html:has(.walkthrough[open]) { overflow: hidden; }
 .walk-floor {
   top: calc(100% - 1px);
   background:
-    linear-gradient(180deg, #b4a08a, transparent 35%),
+    linear-gradient(180deg, var(--floor-light), transparent 35%),
     repeating-linear-gradient(90deg, #57504855 0 1px, transparent 1px 145px),
     repeating-linear-gradient(180deg, #60574d55 0 1px, transparent 1px 145px),
-    #81776b;
+    var(--floor-color);
 }
 .walk-ceiling {
   top: 1px;
@@ -105,9 +121,7 @@ html:has(.walkthrough[open]) { overflow: hidden; }
   width: calc(var(--bay) + .6px);
   display: grid; place-items: center;
   border-bottom: 5px solid #c2a473;
-  background:
-    radial-gradient(ellipse 50% 59% at 50% 43%, #fffae5 0%, #fff1d7a0 50%, transparent 100%),
-    var(--plaster);
+  background: var(--spotlight), var(--plaster);
   box-shadow: inset 0 -15px 35px -15px #ffe6b7;
 }
 .walk-bay::before {
@@ -150,7 +164,18 @@ html:has(.walkthrough[open]) { overflow: hidden; }
   .walk-header img { width: 22px; }
   .walk-header :is(a, button), .walk-navigation button { padding-inline: .4rem; }
   .walk-header a svg { display: none; }
+  .walk-room-name { font-size: .75rem; }
+  .walk-footer { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .walk-room-navigation { grid-column: 2; justify-self: end; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .walk-world > div { transition: transform 650ms cubic-bezier(.22,.72,.22,1); }
+  .walk-stage::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: var(--walk-ink); animation: walk-room-reveal .45s ease-out both;
+  }
+  @keyframes walk-room-reveal {
+    from { opacity: .55; }
+    to { opacity: 0; }
+  }
 }
