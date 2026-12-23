@@ -30,11 +30,10 @@ export default function PortfolioCalculator({ onOpenConcierge, onShowToast }) {
   return (
     <section id="calculator">
       <div className="container">
-        <header className="chapter" data-reveal>
-          <p className="folio">03 / Allocation</p>
-          <h2>Portfolio <em>study</em></h2>
+        <header className="catalogue-heading" data-reveal>
+          <h2>Portfolio study</h2>
+          <p>Adjust the amount and holding period to explore an illustrative scenario. Actual returns may differ.</p>
         </header>
-        <p className="model-note">Adjust the amount and holding period to explore an illustrative scenario. Actual returns may differ.</p>
         <div className="advisory-panel" data-reveal>
           {/* Controls Column */}
           <div style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
@@ -47,16 +46,8 @@ export default function PortfolioCalculator({ onOpenConcierge, onShowToast }) {
                   <button
                     key={key}
                     onClick={() => setCategory(key)}
-                    style={{
-                      background: category === key ? "rgba(212,175,55,0.22)" : "rgba(22,22,42,0.5)",
-                      border: `1px solid ${category === key ? "var(--gold)" : "rgba(212,175,55,0.2)"}`,
-                      color: category === key ? "var(--gold-light)" : "var(--platinum)",
-                      padding: "0.75rem 0.5rem",
-                      fontSize: "0.75rem",
-                      fontFamily: "var(--font-ui)",
-                      cursor: "pointer",
-                      transition: "all 0.2s"
-                    }}
+                    aria-pressed={category === key}
+                    className="portfolio-category"
                   >
                     {data.name}
                   </button>
@@ -81,7 +72,6 @@ export default function PortfolioCalculator({ onOpenConcierge, onShowToast }) {
                 step="250000"
                 value={allocation}
                 onChange={(e) => setAllocation(Number(e.target.value))}
-                style={{ width: "100%", accentColor: "#D4AF37", cursor: "pointer" }}
               />
               <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.7rem", color: "var(--platinum)", marginTop: "4px" }}>
                 <span>$500,000</span>
@@ -107,7 +97,6 @@ export default function PortfolioCalculator({ onOpenConcierge, onShowToast }) {
                 step="1"
                 value={horizonYears}
                 onChange={(e) => setHorizonYears(Number(e.target.value))}
-                style={{ width: "100%", accentColor: "#D4AF37", cursor: "pointer" }}
               />
               <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.7rem", color: "var(--platinum)", marginTop: "4px" }}>
                 <span>3 Years</span>
@@ -116,21 +105,21 @@ export default function PortfolioCalculator({ onOpenConcierge, onShowToast }) {
               </div>
             </div>
 
-            <div style={{ background: "rgba(12,12,24,0.7)", borderLeft: "3px solid var(--gold)", padding: "1rem" }}>
+            <div className="custody-note">
               <div style={{ display: "flex", alignItems: "center", gap: "0.4rem", color: "var(--champagne)", fontSize: "0.8rem", fontFamily: "var(--font-ui)" }}>
-                <ShieldCheck size={15} color="#D4AF37" />
+                <ShieldCheck size={15} />
                 <strong>Fiduciary Fiscal Custody Advantage:</strong>
               </div>
               <p style={{ fontFamily: "var(--font-body)", fontSize: "0.85rem", color: "var(--platinum)", marginTop: "4px" }}>
                 Under Swiss FreePort custody mandate, acquisitions benefit from deferred import tariffs and
                 tax-suspended international trade corridors, yielding an estimated{" "}
-                <strong style={{ color: "#34d399" }}>{formatCurrency(custodyFreeportSavings)}</strong> in upfront capital preservation.
+                <strong>{formatCurrency(custodyFreeportSavings)}</strong> in upfront capital preservation.
               </p>
             </div>
           </div>
 
           {/* Results Projection Column */}
-          <div style={{ background: "rgba(8,8,14,0.85)", border: "1px solid rgba(212,175,55,0.3)", padding: "2rem", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+          <div className="portfolio-results">
             <div>
               <div style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", color: "var(--gold)", marginBottom: "0.5rem" }}>
                 <TrendingUp size={16} />
@@ -139,11 +128,11 @@ export default function PortfolioCalculator({ onOpenConcierge, onShowToast }) {
                 </span>
               </div>
 
-              <div style={{ fontFamily: "var(--font-display)", fontSize: "3rem", color: "var(--gold-light)", lineHeight: 1.1 }}>
+              <div className="portfolio-value">
                 {formatCurrency(projectedValue)}
               </div>
 
-              <div style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", color: "#34d399", fontFamily: "var(--font-ui)", fontSize: "0.95rem", fontWeight: 600, marginTop: "0.5rem" }}>
+              <div className="portfolio-gain">
                 <span>+{formatCurrency(estimatedGain)} Net Valuation Appreciation</span>
                 <span>({((estimatedGain / allocation) * 100).toFixed(0)}%)</span>
               </div>

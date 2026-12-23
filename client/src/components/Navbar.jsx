@@ -41,7 +41,7 @@ export default function Navbar({ onOpenConcierge, onOpenVault, onOpenPVR }) {
                   className="nav-link"
                   style={{ background: "transparent", border: "none", display: "inline-flex", alignItems: "center", gap: "0.35rem", cursor: "pointer" }}
                 >
-                  <Lock size={12} style={{ color: "var(--gold)" }} />
+                <Lock size={12} />
                   {link.name}
                 </button>
               ) : (
@@ -54,20 +54,10 @@ export default function Navbar({ onOpenConcierge, onOpenVault, onOpenPVR }) {
             {/* VIP Patron Vault Button */}
             <button
               onClick={onOpenVault}
-              className="nav-link"
-              style={{
-                background: "rgba(212,175,55,0.08)",
-                border: "1px solid rgba(212,175,55,0.3)",
-                padding: "0.35rem 0.8rem",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.35rem",
-                color: "var(--champagne)",
-                cursor: "pointer"
-              }}
+              className="nav-link nav-vault"
               title="Patron Vault Login"
             >
-              <ShieldCheck size={13} style={{ color: "var(--gold)" }} />
+              <ShieldCheck size={13} />
               Patron Vault
             </button>
 
@@ -76,14 +66,6 @@ export default function Navbar({ onOpenConcierge, onOpenVault, onOpenPVR }) {
               onClick={onOpenConcierge}
               className="nav-link"
               id="nav-cta"
-              style={{
-                background: "var(--gold)",
-                color: "var(--obsidian)",
-                fontWeight: "600",
-                padding: "0.4rem 1.1rem",
-                border: "none",
-                cursor: "pointer"
-              }}
             >
               Apply
             </button>
@@ -97,7 +79,7 @@ export default function Navbar({ onOpenConcierge, onOpenVault, onOpenPVR }) {
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-expanded={mobileOpen} aria-controls="nav-overlay"
           >
-            {mobileOpen ? <X size={24} color="#D4AF37" /> : <Menu size={24} color="#D4AF37" />}
+            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </nav>

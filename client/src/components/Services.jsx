@@ -49,11 +49,10 @@ export default function Services({ onOpenConcierge }) {
       <div className="practice">
         <figure data-reveal><img loading="lazy" src="/images/study.png" alt="Examining a gilt frame" /></figure>
         <div>
-          <p className="folio">02 / Expertise</p>
-          <h2 data-reveal>Our <em>practice</em></h2>
-          {services.map((svc, i) => (
+          <h2 data-reveal>Our practice</h2>
+          {services.map(svc => (
             <button key={svc.id} data-reveal onClick={() => setSelectedService(svc)}>
-              <small>0{i+1}</small><span>{svc.title}<small>{svc.subtitle}</small></span><ChevronRight/>
+              <span>{svc.title}<small>{svc.subtitle}</small></span><ChevronRight/>
             </button>
           ))}
         </div>

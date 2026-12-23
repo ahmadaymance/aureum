@@ -15,36 +15,31 @@ export default function Footer({ onOpenConcierge, onShowToast }) {
   };
 
   return (
-    <footer className="footer" style={{ borderTop: "1px solid rgba(212,175,55,0.2)", background: "#050509" }}>
+    <footer className="footer">
       <div className="container">
         {/* Curatorial Dispatch Newsletter Signup */}
-        <div style={{ maxWidth: "540px", margin: "0 auto 3.5rem", textAlign: "center" }}>
-          <span style={{ fontFamily: "var(--font-ui)", fontSize: "0.75rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--gold)" }}>
-            Confidential Dispatch
-          </span>
-          <h4 style={{ fontFamily: "var(--font-display)", color: "var(--ivory)", fontSize: "1.4rem", margin: "0.3rem 0 0.75rem" }}>
-            The Private Monograph Briefing
-          </h4>
-          <p style={{ fontFamily: "var(--font-body)", color: "var(--platinum)", fontSize: "0.95rem", marginBottom: "1.25rem" }}>
+        <div className="footer-dispatch">
+          <h2>The Private Monograph Briefing</h2>
+          <p>
             Receive our quarterly private treaty market retrospective and curatorial essays directly to your inbox.
           </p>
 
           {subscribed ? (
-            <div style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", color: "#34d399", fontSize: "0.85rem", fontFamily: "var(--font-ui)" }}>
+            <div className="footer-subscribed" role="status">
               <Check size={16} /> Subscribed with discretion.
             </div>
           ) : (
-            <form onSubmit={handleSubscribe} style={{ display: "flex", gap: "0.5rem", maxWidth: "440px", margin: "0 auto" }}>
+            <form onSubmit={handleSubscribe}>
               <input
                 type="email"
+                aria-label="Email address"
                 required
                 placeholder="patron@estate.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="form-input"
-                style={{ flex: 1, padding: "0.6rem 1rem", fontSize: "0.85rem" }}
               />
-              <button type="submit" className="btn-gold" style={{ padding: "0.6rem 1.25rem", fontSize: "0.75rem" }}>
+              <button type="submit" className="btn-gold">
                 Subscribe
               </button>
             </form>

@@ -18,7 +18,7 @@ export default function Journal({ onOpenConcierge }) {
 
   return (
     <section id="journal">
-      <header className="chapter" data-reveal><p className="folio">05 / Journal</p><h2>Field <em>notes</em></h2></header>
+      <header className="catalogue-heading" data-reveal><h2>Field notes</h2></header>
       <div className="essays">
         {articles.map((art,i) => (
           <article key={art.id} data-reveal>

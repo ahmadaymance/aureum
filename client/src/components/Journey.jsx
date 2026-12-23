@@ -27,8 +27,7 @@ export default function Journey({ onOpenConcierge }) {
   return (
     <section id="journey">
       <header>
-        <p className="folio">06 / Process</p>
-        <h2>Working<br/><em>together</em></h2>
+        <h2>Working together</h2>
         <button className="btn-gold" onClick={onOpenConcierge}>Meet an advisor ↗</button>
       </header>
       <div>{steps.map(step => (

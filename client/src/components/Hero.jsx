@@ -44,7 +44,7 @@ export default function Hero({ onOpenConcierge }) {
       </div>
       <div className="exhibition-copy">
         <p className="folio">Geneva · London · New York</p>
-        <h1>Private Art<br/><em>Advisory</em></h1>
+        <h1>Private art advisory</h1>
         <button onClick={onOpenConcierge}>Request a consultation <ArrowUpRight size={19}/></button>
       </div>
       <div className="exhibition-rail">

@@ -71,10 +71,7 @@ export default function SalonDirectory({ onOpenConcierge }) {
 
   return (
     <section id="salons">
-      <div className="salon-head" data-reveal>
-        <p className="folio">04 / Locations</p>
-        <h2>Private <em>salons</em></h2>
-      </div>
+      <header className="catalogue-heading" data-reveal><h2>Private salons</h2></header>
       <div className="salon-body">
         <div className="cities">
           {Object.entries(salons).map(([key, item]) => (
@@ -82,7 +79,7 @@ export default function SalonDirectory({ onOpenConcierge }) {
               key={key}
               onClick={() => setActiveCity(key)}
               className={`tab-btn ${activeCity === key ? "active" : ""}`}
-              style={{ padding: "0.75rem 1.8rem", fontSize: "0.85rem" }}
+              aria-pressed={activeCity === key}
             >
               <MapPin size={13} style={{ display: "inline", marginRight: "6px" }} />
               {item.city}
@@ -116,15 +113,15 @@ export default function SalonDirectory({ onOpenConcierge }) {
 
             <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", color: "var(--ivory)", fontSize: "0.85rem", fontFamily: "var(--font-ui)" }}>
-                <UserCheck size={16} color="#D4AF37" />
+                <UserCheck size={16} />
                 <span>Senior Liaison: <strong>{current.seniorPartner}</strong></span>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", color: "var(--ivory)", fontSize: "0.85rem", fontFamily: "var(--font-ui)" }}>
-                <Clock size={16} color="#D4AF37" />
+                <Clock size={16} />
                 <span>{current.hours}</span>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", color: "var(--ivory)", fontSize: "0.85rem", fontFamily: "var(--font-ui)" }}>
-                <Phone size={16} color="#D4AF37" />
+                <Phone size={16} />
                 <span>Dedicated Advisory Line: {current.phone}</span>
               </div>
             </div>
