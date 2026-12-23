@@ -1,0 +1,156 @@
+html:has(.walkthrough[open]) { overflow: hidden; }
+
+.walkthrough {
+  --walk-paper: #f2ede3;
+  --walk-ink: #252019;
+  --walk-rule: #c9bead;
+  --walk-bronze: #745027;
+  margin: 0; padding: 0; border: 0;
+  inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none;
+  background: #282521; color: var(--walk-ink);
+  overflow: hidden;
+}
+.walkthrough[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.walkthrough::backdrop { background: #282521; }
+.walkthrough :is(button, a):focus-visible { outline: 2px solid var(--walk-bronze); outline-offset: 3px; }
+.walk-header, .walk-footer {
+  position: relative; z-index: 1;
+  display: flex; justify-content: space-between; align-items: center; gap: .5rem 1rem;
+  padding: .7rem clamp(.75rem, 3.5vw, 3.5rem);
+  background: var(--walk-paper);
+}
+.walk-header { border-bottom: 1px solid var(--walk-rule); }
+.walk-footer { border-top: 1px solid var(--walk-rule); }
+.walk-header > div, .walk-navigation { display: flex; align-items: center; gap: clamp(.35rem, 1vw, .85rem); }
+.walk-header img { width: 30px; flex: none; }
+.walk-header h2 { font: 400 clamp(1rem, 2.4vw, 1.8rem)/1.12 var(--font-display); letter-spacing: -.03em; }
+.walk-header :is(a, button), .walk-navigation button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  min-height: 44px; min-width: 44px; padding: .3rem .6rem;
+  background: transparent; border: 1px solid var(--walk-rule);
+  color: inherit; white-space: nowrap; cursor: pointer;
+  font: .85rem var(--font-ui);
+}
+.walk-header :is(a, button):hover, .walk-navigation button:not([aria-disabled="true"]):hover {
+  border-color: var(--walk-bronze); color: var(--walk-bronze);
+}
+.walk-caption { min-width: 0; }
+.walk-caption button {
+  display: inline-flex; align-items: center; gap: .35rem; min-height: 28px;
+  color: inherit; border: 0; background: transparent; cursor: pointer; text-align: left;
+  font: 400 clamp(1rem, 2vw, 1.65rem)/1.2 var(--font-display);
+}
+.walk-caption button:hover { color: var(--walk-bronze); text-decoration: underline; }
+.walk-caption svg { flex: none; }
+.walk-caption p, .walk-navigation span {
+  color: #5b5145; font: .85rem/1.4 var(--font-ui);
+}
+.walk-navigation { flex: none; white-space: nowrap; }
+.walk-navigation button[aria-disabled="true"] { opacity: .45; cursor: default; }
+
+.walk-stage {
+  --bay: clamp(305px, 36vw, 610px);
+  --wall-height: clamp(270px, 83dvh, 940px);
+  --art-height: min(36dvh, 25rem);
+  --depth: 900px;
+  --plaster: linear-gradient(180deg, #c4b7a4 0, #f1e8d8 26%, #eee2ce 70%, #cfc0a8 100%);
+  position: relative;
+  overflow: hidden;
+  background: var(--plaster);
+  perspective: clamp(620px, 85vw, 1450px);
+  perspective-origin: 50% 47%;
+}
+.walk-world {
+  --wall-width: calc((var(--works) + 2) * var(--bay));
+  /* Moving along the wall keeps the current work at a fixed viewing distance. */
+  --camera: translateZ(-240px) rotateY(18deg) translateX(calc((-1.5 - var(--station)) * var(--bay)));
+  position: absolute;
+  top: calc(47% - var(--wall-height) / 2);
+  left: 41%;
+  height: var(--wall-height);
+  transform-style: preserve-3d;
+}
+.walk-floor, .walk-ceiling, .walk-return { position: absolute; }
+.walk-floor, .walk-ceiling {
+  left: 0; width: var(--wall-width); height: var(--depth);
+  transform-origin: top left;
+  transform: var(--camera) rotateX(90deg);
+}
+.walk-floor {
+  top: calc(100% - 1px);
+  background:
+    linear-gradient(180deg, #b4a08a, transparent 35%),
+    repeating-linear-gradient(90deg, #57504855 0 1px, transparent 1px 145px),
+    repeating-linear-gradient(180deg, #60574d55 0 1px, transparent 1px 145px),
+    #81776b;
+}
+.walk-ceiling {
+  top: 1px;
+  background: linear-gradient(180deg, #b5a897, #d8c9b3 25%, #9a8b7c);
+}
+.walk-return {
+  top: 0; left: 0; width: var(--depth); height: 100%;
+  transform-origin: left; transform: var(--camera) rotateY(-90deg);
+  background: linear-gradient(180deg, #a69885, #d8cbb7 44%, #baa990);
+  border-bottom: 5px solid #ae9267;
+}
+.walk-return--end { transform: var(--camera) translateX(var(--wall-width)) rotateY(-90deg); }
+.walk-bay {
+  position: absolute; inset: 0 auto 0 0;
+  transform-origin: left;
+  transform: var(--camera) translate3d(calc(var(--bay-index) * var(--bay)), 0, 1px);
+  width: calc(var(--bay) + .6px);
+  display: grid; place-items: center;
+  border-bottom: 5px solid #c2a473;
+  background:
+    radial-gradient(ellipse 50% 59% at 50% 43%, #fffae5 0%, #fff1d7a0 50%, transparent 100%),
+    var(--plaster);
+  box-shadow: inset 0 -15px 35px -15px #ffe6b7;
+}
+.walk-bay::before {
+  content: ""; position: absolute; top: 0; left: 43%; width: 14%; height: 4px;
+  background: #f8e4bb; box-shadow: 0 2px 12px 2px #fff3c8;
+}
+.walk-bay--empty::before { display: none; }
+.walk-bay--empty { background: var(--plaster); }
+.walk-work {
+  display: grid; justify-items: center;
+  width: 74%; padding: .3rem;
+  color: var(--walk-ink); background: transparent; border: 0; cursor: pointer;
+}
+.walk-work img {
+  display: block; width: auto; height: auto;
+  max-width: 100%; max-height: var(--art-height);
+  object-fit: contain;
+  border: 3px solid #483631;
+  box-shadow: 2px 5px 12px #30251585;
+}
+.walk-label {
+  display: block; max-width: 90%;
+  padding: .28rem .6rem; margin-top: .9rem;
+  color: var(--walk-ink); background: #f4eee2; border: 1px solid #bdac91;
+  font: 500 .88rem/1.25 var(--font-ui);
+  text-align: left; box-shadow: 1px 2px 3px #352a2726;
+}
+.walk-label small { display: block; color: #5b5145; font-size: .72rem; }
+.walk-work:hover .walk-label { border-color: var(--walk-bronze); text-decoration: underline; }
+.walk-message {
+  position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%);
+  width: max-content; max-width: calc(100% - 2rem); text-align: center;
+  color: var(--walk-ink); background: var(--walk-paper); padding: .9rem 1.2rem;
+  font: 1rem/1.4 var(--font-ui);
+}
+
+@media (max-width: 600px) {
+  .walk-stage { --bay: clamp(234px, 79vw, 360px); --art-height: min(37dvh, 20rem); }
+  .walk-world { left: 50%; }
+  .walk-header img { width: 22px; }
+  .walk-header :is(a, button), .walk-navigation button { padding-inline: .4rem; }
+  .walk-header a svg { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .walk-world > div { transition: transform 650ms cubic-bezier(.22,.72,.22,1); }
+}

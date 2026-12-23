@@ -56,7 +56,7 @@ export default function Collection({ onSelectArtwork, onOpenPVR, onCompareArtwor
     <section id="collection" className="collection" aria-labelledby="collection-title">
       <div className="container container--wide">
         <header className="catalogue-heading" data-reveal>
-          <h2 id="collection-title">Selected works</h2>
+          <h2 id="collection-title" tabIndex={-1}>Selected works</h2>
           <p>Explore the collection. Open a work for its provenance, valuation and private enquiry options.</p>
         </header>
         <div className="gallery-controls">

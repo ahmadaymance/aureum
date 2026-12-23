@@ -1856,7 +1856,12 @@ button {
   padding: .85rem 1rem;
 }
 .exhibition-copy button { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.exhibition-copy .exhibition-consult {
+  color: var(--ink); background: transparent; border-color: transparent;
+  margin-top: .35rem; padding-inline: 0; min-height: 44px;
+}
 .exhibition button:hover { background: var(--catalogue-mat); color: var(--ink); }
+.exhibition-copy .exhibition-consult:hover { background: transparent; color: var(--catalogue-accent); text-decoration: underline; }
 .exhibition-rail {
   grid-column: 1 / -1;
   border-block: 1px solid var(--catalogue-rule);

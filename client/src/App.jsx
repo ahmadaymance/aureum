@@ -4,6 +4,7 @@ import Hero from "./components/Hero";
 import Philosophy from "./components/Philosophy";
 import Services from "./components/Services";
 import Collection from "./components/Collection";
+import GalleryWalkthrough from "./components/GalleryWalkthrough";
 import ArtworkModal from "./components/ArtworkModal";
 import InquiryModal from "./components/InquiryModal";
 import PrivateViewingRoom from "./components/PrivateViewingRoom";
@@ -26,6 +27,7 @@ export default function App() {
   const [request, setRequest] = useState(null);
   const consult = () => setRequest({});
   const [isPVROpen, setIsPVROpen] = useState(false);
+  const [isGalleryOpen, setIsGalleryOpen] = useState(false);
   const [isVaultOpen, setIsVaultOpen] = useState(false);
   const [toasts, setToasts] = useState([]);
 
@@ -113,7 +115,7 @@ export default function App() {
       />
 
       {/* Hero */}
-      <Hero onOpenConcierge={consult} />
+      <Hero onOpenConcierge={consult} onOpenGallery={() => setIsGalleryOpen(true)} />
 
       {/* Philosophy */}
       <Philosophy />
@@ -156,6 +158,13 @@ export default function App() {
       />
 
       {/* --- Modals & Overlays --- */}
+
+      {isGalleryOpen && (
+        <GalleryWalkthrough
+          onClose={() => setIsGalleryOpen(false)}
+          onSelectArtwork={setSelectedArtwork}
+        />
+      )}
 
       {/* Artwork Provenance Dossier & "View on Wall" Simulator */}
       {selectedArtwork && (

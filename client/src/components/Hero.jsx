@@ -7,7 +7,7 @@ const works = [
   ["convergence", "Convergence", "Émile Vaneau"],
 ];
 
-export default function Hero({ onOpenConcierge }) {
+export default function Hero({ onOpenConcierge, onOpenGallery }) {
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [visible, setVisible] = useState(true);
@@ -45,7 +45,8 @@ export default function Hero({ onOpenConcierge }) {
       <div className="exhibition-copy">
         <p className="folio">Geneva · London · New York</p>
         <h1>Private art advisory</h1>
-        <button onClick={onOpenConcierge}>Request a consultation <ArrowUpRight size={19}/></button>
+        <button onClick={onOpenGallery}>Walk the gallery <ArrowRight size={19}/></button>
+        <button className="exhibition-consult" onClick={onOpenConcierge}>Request a consultation <ArrowUpRight size={17}/></button>
       </div>
       <div className="exhibition-rail">
         <a href="#collection"><ArrowDown size={18}/> Explore collection</a>
