@@ -90,7 +90,6 @@ html:has(.room[open]) { overflow: hidden; }
 .register-body nav img { width: 54px; height: 72px; object-fit: cover; }
 .register-body nav small { display: block; margin-top: .4rem; letter-spacing: .015em; }
 .register-body nav button[aria-pressed=true] { background: #dfbf8715; box-shadow: inset 2px 0 var(--gold); }
-#collection .gallery-art img { object-fit: contain; background: #0a0908; }
 @media (max-width: 1000px) {
   .register-body, .register-body article { grid-template-columns: 1fr; gap: 2rem; }
   .register-body nav { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
