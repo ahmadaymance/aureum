@@ -25,11 +25,11 @@ export default function ArtworkModal({ artwork: art, onClose, onInquire }) {
     <Room label="Artwork details" onClose={onClose}>
       <div className="room-spread dossier">
         <div className="inspection">
-          <div className="room-tabs">
+          {art.scale && <div className="room-tabs">
             {["Artwork", "In situ"].map(tab =>
               <button key={tab} aria-pressed={mode === tab} onClick={() => { setZoom(false); setMode(tab); }}>{tab}</button>
             )}
-          </div>
+          </div>}
           {mode === "Artwork" ? (
             <button className="loupe" aria-label={zoom ? "Zoom out" : "Zoom in"} aria-pressed={zoom}
               onPointerDown={e => { drag.current = { x: e.clientX, y: e.clientY }; }}
@@ -58,14 +58,19 @@ export default function ArtworkModal({ artwork: art, onClose, onInquire }) {
           <h2>{art.title}</h2>
           <h3>{art.artist} · {art.year}</h3>
           <div className="room-tabs">
-            {["Overview", "Provenance", "Condition"].map(name =>
+            {["Overview", "Provenance", ...(art.condition ? ["Condition"] : [])].map(name =>
               <button key={name} aria-pressed={panel === name} onClick={() => setPanel(name)}>{name}</button>
             )}
           </div>
           <div key={panel} className="record-page">
             {panel === "Overview" && <>
               <p>{art.curatorialNotes}</p>
-              <Facts rows={[["Medium",art.medium],["Dimensions",art.dimensions],["Framed",art.framedDimensions || "Museum standard"],["Category",art.category]]}/>
+              <Facts rows={[
+                ["Medium", art.medium],
+                ["Dimensions", art.dimensions],
+                ...(art.scale ? [["Framed", art.framedDimensions || "Museum standard"]] : []),
+                ["Category", art.category === "digital-study" ? "Digital study" : art.category],
+              ]}/>
             </>}
             {panel === "Provenance" && (art.provenance?.length ?
               art.provenance.map((node,i) => <section key={i}>
@@ -73,8 +78,10 @@ export default function ArtworkModal({ artwork: art, onClose, onInquire }) {
               </section>) : <p>{art.provenanceSnippet}</p>)}
             {panel === "Condition" && <><h4>Condition report</h4><p>{art.condition}</p><h4>Authentication</h4><p>{art.certificate}</p></>}
           </div>
-          <h3>{art.valuation}</h3>
-          <button className="room-action" onClick={() => onInquire(art)}>Enquire about this work ↗</button>
+          {art.valuation && <>
+            <h3>{art.valuation}</h3>
+            <button className="room-action" onClick={() => onInquire(art)}>Enquire about this work ↗</button>
+          </>}
         </div>
       </div>
     </Room>

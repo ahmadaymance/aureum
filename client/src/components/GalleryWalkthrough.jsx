@@ -5,6 +5,7 @@ import "../walkthrough.css";
 const rooms = [
   { id: "geometry", name: "Geometry and Light" },
   { id: "material", name: "Form and Material" },
+  { id: "afterlight", name: "Afterlight" },
 ];
 
 const materialCategories = new Set(["sculptural", "blue-chip"]);
@@ -16,8 +17,10 @@ export default function GalleryWalkthrough({ onClose, onSelectArtwork }) {
   const [roomIndex, setRoomIndex] = useState(0);
   const [station, setStation] = useState(0);
   const room = rooms[roomIndex];
-  const isFirstRoom = roomIndex === 0;
-  const works = artworks?.filter(work => room.id === (materialCategories.has(work.category) ? "material" : "geometry"));
+  const works = artworks?.filter(work => {
+    if (work.category === "digital-study") return room.id === "afterlight";
+    return room.id === (materialCategories.has(work.category) ? "material" : "geometry");
+  });
   const selected = works?.[station];
 
   useLayoutEffect(() => {
@@ -54,8 +57,10 @@ export default function GalleryWalkthrough({ onClose, onSelectArtwork }) {
     setStation(current => Math.max(0, Math.min(works.length - 1, current + direction)));
   };
 
-  const changeRoom = () => {
-    setRoomIndex(isFirstRoom ? 1 : 0);
+  const changeRoom = (direction) => {
+    const nextRoom = roomIndex + direction;
+    if (!rooms[nextRoom]) return;
+    setRoomIndex(nextRoom);
     setStation(0);
   };
 
@@ -143,9 +148,11 @@ export default function GalleryWalkthrough({ onClose, onSelectArtwork }) {
           </>
         )}
         <nav className="walk-room-navigation" aria-label="Room navigation">
-          <button onClick={changeRoom}>
-            {isFirstRoom ? <>Next room <ArrowRight size={18} aria-hidden="true" /></> :
-              <><ArrowLeft size={18} aria-hidden="true" /> Previous room</>}
+          <button aria-disabled={roomIndex === 0} onClick={() => changeRoom(-1)}>
+            <ArrowLeft size={18} aria-hidden="true" /> Previous room
+          </button>
+          <button aria-disabled={roomIndex === rooms.length - 1} onClick={() => changeRoom(1)}>
+            Next room <ArrowRight size={18} aria-hidden="true" />
           </button>
         </nav>
       </footer>

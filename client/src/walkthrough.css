@@ -50,10 +50,12 @@ html:has(.walkthrough[open]) { overflow: hidden; }
 }
 .walk-room-name { margin-top: .18rem; }
 .walk-navigation { flex: none; white-space: nowrap; margin-left: auto; }
-.walk-navigation button[aria-disabled="true"] { opacity: .45; cursor: default; }
+.walk-room-navigation { display: flex; gap: .4rem; flex: none; }
 .walk-room-navigation:only-child { margin-left: auto; }
-.walk-room-navigation button { padding-inline: .85rem; background: var(--walk-ink); color: var(--walk-paper); border-color: var(--walk-ink); }
-.walk-room-navigation button:hover { background: var(--walk-bronze); border-color: var(--walk-bronze); }
+.walk-room-navigation button { padding-inline: .75rem; }
+.walk-room-navigation button:last-child:not([aria-disabled="true"]) { background: var(--walk-ink); color: var(--walk-paper); border-color: var(--walk-ink); }
+.walk-room-navigation button:not([aria-disabled="true"]):hover { background: var(--walk-bronze); color: var(--walk-paper); border-color: var(--walk-bronze); }
+.walk-footer button[aria-disabled="true"] { opacity: .45; cursor: default; }
 
 .walk-stage {
   --bay: clamp(305px, 36vw, 610px);
@@ -79,6 +81,16 @@ html:has(.walkthrough[open]) { overflow: hidden; }
 }
 .walk-stage[data-room="material"] .walk-ceiling { background: linear-gradient(180deg, #979c96, #d4d6cb 28%, #8d938b); }
 .walk-stage[data-room="material"] .walk-return { background: linear-gradient(180deg, #9da39d, #c3c7bb 50%, #a6aa9f); }
+.walk-stage[data-room="afterlight"] {
+  --plaster: linear-gradient(180deg, #39313d, #625467 29%, #594a5d 73%, #3d3341);
+  --spotlight: radial-gradient(ellipse 57% 62% at 50% 36%, #d7c1be74 0%, #c9acbd47 48%, transparent 100%);
+  --floor-light: #665160;
+  --floor-color: #372e3b;
+  --art-height: min(40dvh, 28rem);
+}
+.walk-stage[data-room="afterlight"] .walk-ceiling { background: linear-gradient(180deg, #312a35, #514354 30%, #332b37); }
+.walk-stage[data-room="afterlight"] .walk-return { background: linear-gradient(180deg, #362d3b, #574a5e 46%, #3d3444); }
+.walk-stage[data-room="afterlight"] .walk-work:focus-visible { outline-color: #f5dec1; }
 .walk-world {
   --wall-width: calc((var(--works) + 2) * var(--bay));
   /* Moving along the wall keeps the current work at a fixed viewing distance. */
@@ -166,7 +178,7 @@ html:has(.walkthrough[open]) { overflow: hidden; }
   .walk-header a svg { display: none; }
   .walk-room-name { font-size: .75rem; }
   .walk-footer { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
-  .walk-room-navigation { grid-column: 2; justify-self: end; }
+  .walk-room-navigation { grid-column: 1 / -1; justify-self: end; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .walk-world > div { transition: transform 650ms cubic-bezier(.22,.72,.22,1); }

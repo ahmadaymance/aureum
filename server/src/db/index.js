@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import {
+  digitalStudies,
   initialArtworks,
   privateViewingRoomArtworks,
   editorialInsights,
@@ -34,7 +35,9 @@ function loadStore() {
   try {
     if (fs.existsSync(STORE_FILE)) {
       const content = fs.readFileSync(STORE_FILE, "utf-8");
-      return JSON.parse(content);
+      const stored = JSON.parse(content);
+      stored.artworks.push(...digitalStudies.filter(study => !stored.artworks.some(work => work.id === study.id)));
+      return stored;
     }
   } catch (err) {
     console.error("Failed to read store.json, re-initializing:", err.message);

@@ -14,7 +14,8 @@ export default function Collection({ onSelectArtwork, onOpenPVR, onCompareArtwor
     { id: "contemporary", label: "Contemporary Geometric" },
     { id: "blue-chip", label: "Modern Blue-Chip" },
     { id: "sculptural", label: "Sculptural Works" },
-    { id: "commission", label: "Private Commissions" }
+    { id: "commission", label: "Private Commissions" },
+    { id: "digital-study", label: "Digital works" }
   ];
 
   useEffect(() => {
@@ -125,7 +126,7 @@ export default function Collection({ onSelectArtwork, onOpenPVR, onCompareArtwor
                   <p className="gallery-meta">{item.medium} · {item.dimensions}</p>
                   <div className="gallery-valuation">
                     <span className="gallery-status" data-status={item.statusType}>{item.status}</span>
-                    <span>Valuation {item.valuation}</span>
+                    {item.valuation && <span>Valuation {item.valuation}</span>}
                   </div>
                   <div className="gallery-actions">
                     <button

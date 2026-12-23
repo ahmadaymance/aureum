@@ -1,3 +1,34 @@
+export const digitalStudies = [
+  {
+    id: "art-cinder-tide",
+    title: "Cinder Tide",
+    artist: "Aureum Studio",
+    year: "2026",
+    category: "digital-study",
+    medium: "AI-generated digital artwork",
+    dimensions: "1122 × 1402 px",
+    status: "Digital exhibition",
+    statusType: "exhibition",
+    image: "/images/art-cinder-tide.jpg",
+    provenanceSnippet: "Created for Afterlight in the Aureum Gallery.",
+    curatorialNotes: "Vermilion and burnt orange rise against a field of charcoal. A narrow copper seam changes the pace of the composition, carrying the eye from dense, dark texture into the brightest plane.",
+  },
+  {
+    id: "art-vesper-fold",
+    title: "Vesper Fold",
+    artist: "Aureum Studio",
+    year: "2026",
+    category: "digital-study",
+    medium: "AI-generated digital artwork",
+    dimensions: "1122 × 1402 px",
+    status: "Digital exhibition",
+    statusType: "exhibition",
+    image: "/images/art-vesper-fold.jpg",
+    provenanceSnippet: "Created for Afterlight in the Aureum Gallery.",
+    curatorialNotes: "Layers of violet and smoky mauve fold into a pale field. A silver edge lights up the meeting point between the planes before disappearing into the surrounding texture.",
+  },
+];
+
 export const initialArtworks = [
   {
     id: "art-convergence",
@@ -139,7 +170,8 @@ export const initialArtworks = [
       heightCm: 165,
       aspectRatio: 0.788
     }
-  }
+  },
+  ...digitalStudies,
 ];
 
 export const privateViewingRoomArtworks = [
